@@ -19,13 +19,14 @@ beforeAll(async () => {
     sentMail.push(JSON.parse(opts.body));
     return { ok: true, text: async () => '' };
   });
+  // The first run downloads a MongoDB binary (a few hundred MB), so allow up to 10 minutes.
   mongo = await MongoMemoryServer.create();
   await mongoose.connect(mongo.getUri());
-});
+}, 10 * 60 * 1000);
 
 afterAll(async () => {
   await mongoose.disconnect();
-  await mongo.stop();
+  if (mongo) await mongo.stop();
 });
 
 beforeEach(async () => {
