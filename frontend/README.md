@@ -95,7 +95,7 @@ Email verification and password reset: `POST /api/verify-email { token }`,
 `POST /api/resend-verification { Email }`, `POST /api/forgot-password { Email }`
 (always 200), `POST /api/reset-password { token, Password }`.
 
-Tests for every endpoint: `cd server && npm test` (Jest + Supertest against an in-memory MongoDB).
+Tests for every endpoint: `cd server && npm test` (Node test runner + Supertest against an in-memory MongoDB).
 
 ## Lighthouse
 

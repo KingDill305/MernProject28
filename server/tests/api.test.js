@@ -1,6 +1,23 @@
 // One or more tests for every API endpoint. Runs against a throwaway in-memory
 // MongoDB, so it never touches the real database:  cd server && npm test
+//
+// Uses Node's built-in test runner (node:test). Jest's sandbox breaks the MongoDB
+// driver's connection handshake ("Missing required sub-document 'driver'").
 process.env.NODE_ENV = 'test';
+
+const { describe, test, before, after, beforeEach } = require('node:test');
+const assert = require('node:assert/strict');
+
+// Small expect() helper so the assertions read like plain English.
+const expect = (actual) => ({
+  toBe: (expected) => assert.equal(actual, expected),
+  toEqual: (expected) => assert.deepEqual(actual, expected),
+  toHaveLength: (n) => assert.equal(actual.length, n),
+  toBeTruthy: () => assert.ok(actual),
+  toBeUndefined: () => assert.equal(actual, undefined),
+  toBeNull: () => assert.equal(actual, null),
+  toMatch: (re) => assert.match(actual, re),
+});
 process.env.JWT_SECRET = 'test-secret';
 
 const request = require('supertest');
@@ -13,18 +30,18 @@ const User = require('../models/User');
 let mongo;
 const sentMail = [];
 
-beforeAll(async () => {
+before(async () => {
   // Capture verification / reset emails instead of calling Resend
-  global.fetch = jest.fn(async (url, opts) => {
+  global.fetch = async (url, opts) => {
     sentMail.push(JSON.parse(opts.body));
     return { ok: true, text: async () => '' };
-  });
+  };
   // The first run downloads a MongoDB binary (a few hundred MB), so allow up to 10 minutes.
   mongo = await MongoMemoryServer.create();
   await mongoose.connect(mongo.getUri());
-}, 10 * 60 * 1000);
+});
 
-afterAll(async () => {
+after(async () => {
   await mongoose.disconnect();
   if (mongo) await mongo.stop();
 });
