@@ -4,7 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import '@fontsource-variable/figtree/index.css';
 import '@fontsource-variable/bricolage-grotesque/index.css';
 import './styles.css';
-import { AuthProvider, RequireAuth } from './auth.jsx';
+import { AuthProvider, RequireAuth, RequireAdmin } from './auth.jsx';
 
 // Each page is its own chunk, so a guest opening an invite link only downloads the event page.
 const Login = lazy(() => import('./pages/Login.jsx'));
@@ -18,6 +18,7 @@ const ClubPage = lazy(() => import('./pages/ClubPage.jsx'));
 const ClubEditor = lazy(() => import('./pages/ClubEditor.jsx'));
 const EventEditor = lazy(() => import('./pages/EventEditor.jsx'));
 const EventPage = lazy(() => import('./pages/EventPage.jsx'));
+const Admin = lazy(() => import('./pages/Admin.jsx'));
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -38,6 +39,7 @@ createRoot(document.getElementById('root')).render(
           <Route path="/events/new" element={<RequireAuth><EventEditor /></RequireAuth>} />
           <Route path="/e/:code" element={<EventPage />} />
           <Route path="/e/:code/edit" element={<RequireAuth><EventEditor /></RequireAuth>} />
+          <Route path="/admin" element={<RequireAdmin><Admin /></RequireAdmin>} />
           <Route path="*" element={<Navigate to="/events" replace />} />
         </Routes>
         </Suspense>

@@ -16,7 +16,7 @@ export default function EventEditor() {
   const { code } = useParams();
   const [params] = useSearchParams();
   const editing = Boolean(code);
-  const { user } = useAuth();
+  const { user, canCreateClubs } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState(BLANK);
   const [clubs, setClubs] = useState([]); // clubs this user can post for
@@ -96,8 +96,8 @@ export default function EventEditor() {
         <main className="page">
           <div className="state state-empty">
             <h1>Events are posted by clubs</h1>
-            <p>You need to be an officer of a club to post an event. Start a club, or ask an officer of yours to make you one.</p>
-            <Link className="btn btn-primary" to="/clubs/new">Start a club</Link>
+            <p>You need to be an officer of a club to post an event. {canCreateClubs ? 'Start a club, or ask' : 'Ask'} an officer of yours to make you one.</p>
+            {canCreateClubs ? <Link className="btn btn-primary" to="/clubs/new">Start a club</Link> : <Link className="btn btn-quiet" to="/clubs">Browse clubs</Link>}
           </div>
         </main>
       </div>

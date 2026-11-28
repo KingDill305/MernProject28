@@ -2,12 +2,23 @@
 // update without reloading. The request/response shapes are in frontend/README.md.
 const BASE = import.meta.env.VITE_API_URL || '';
 
+// The login token is saved with the user in localStorage (see auth.jsx) and sent
+// as "Authorization: Bearer <token>" so the server knows who is asking.
+function authHeader() {
+  try {
+    const token = JSON.parse(localStorage.getItem('quad.user'))?.token;
+    return token ? { Authorization: `Bearer ${token}` } : {};
+  } catch {
+    return {};
+  }
+}
+
 async function request(path, { method = 'GET', body } = {}) {
   let res;
   try {
     res = await fetch(BASE + path, {
       method,
-      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      headers: { ...authHeader(), ...(body ? { 'Content-Type': 'application/json' } : {}) },
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch {
@@ -37,6 +48,7 @@ export const api = {
   resendVerification: (Email) => request('/api/resend-verification', { method: 'POST', body: { Email } }),
   forgotPassword: (Email) => request('/api/forgot-password', { method: 'POST', body: { Email } }),
   resetPassword: (token, Password) => request('/api/reset-password', { method: 'POST', body: { token, Password } }),
+  me: () => request('/api/me'),
 
   // Clubs. `mine` is member | officer to limit to clubs you're in.
   listClubs: (userId, { search, category, mine } = {}) => request(`/api/clubs${q({ userId, search, category, mine })}`),
@@ -62,4 +74,14 @@ export const api = {
   // Comments
   listComments: (code) => request(`/api/events/${enc(code)}/comments`),
   addComment: (code, UserId, Text) => request(`/api/events/${enc(code)}/comments`, { method: 'POST', body: { UserId, Text } }),
+
+  // Admin (Role admin only). Role is student | leader | admin.
+  adminStats: () => request('/api/admin/stats'),
+  adminUsers: ({ search, role } = {}) => request(`/api/admin/users${q({ search, role })}`),
+  adminCreateUser: (fields) => request('/api/admin/users', { method: 'POST', body: fields }),
+  adminUpdateUser: (id, fields) => request(`/api/admin/users/${enc(id)}`, { method: 'PUT', body: fields }),
+  adminSetRole: (id, Role) => request(`/api/admin/users/${enc(id)}/role`, { method: 'PUT', body: { Role } }),
+  adminDeleteUser: (id) => request(`/api/admin/users/${enc(id)}`, { method: 'DELETE' }),
+  adminClubs: () => request('/api/admin/clubs'),
+  adminDeleteClub: (id) => request(`/api/admin/clubs/${enc(id)}`, { method: 'DELETE' }),
 };

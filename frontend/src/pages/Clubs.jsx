@@ -7,7 +7,7 @@ import { useAuth } from '../auth.jsx';
 import { CATEGORIES } from '../catalog.js';
 
 export default function Clubs() {
-  const { user } = useAuth();
+  const { user, canCreateClubs } = useAuth();
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
   const [mineOnly, setMineOnly] = useState(false);
@@ -47,7 +47,9 @@ export default function Clubs() {
       <main className="page">
         <div className="page-head">
           <h1 className="page-title">Clubs</h1>
-          <Link to="/clubs/new" className="btn btn-primary">Start a club</Link>
+          {canCreateClubs
+            ? <Link to="/clubs/new" className="btn btn-primary">Start a club</Link>
+            : <p className="muted page-head-note">Want to start a club? Ask an admin for club-leader access.</p>}
         </div>
 
         <div className="toolbar">
@@ -76,8 +78,8 @@ export default function Clubs() {
         {status === 'ready' && clubs.length === 0 && (
           <div className="state state-empty">
             <h2>{search || category || mineOnly ? 'No clubs match' : 'No clubs yet'}</h2>
-            <p>{search || category || mineOnly ? 'Try a different search or category.' : 'Be the first to start one.'}</p>
-            <Link to="/clubs/new" className="btn btn-primary">Start a club</Link>
+            <p>{search || category || mineOnly ? 'Try a different search or category.' : canCreateClubs ? 'Be the first to start one.' : 'Club leaders haven’t added any clubs yet.'}</p>
+            {canCreateClubs && <Link to="/clubs/new" className="btn btn-primary">Start a club</Link>}
           </div>
         )}
 

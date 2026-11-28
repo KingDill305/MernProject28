@@ -1,5 +1,16 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { C, formatWhen, themeOf } from '../lib/theme';
+
+// Yes/no question that works on phones (Alert) and in the browser (window.confirm).
+export function confirm(title, message, action = 'Delete') {
+  if (Platform.OS === 'web') return Promise.resolve(window.confirm(`${title}\n\n${message}`));
+  return new Promise((resolve) =>
+    Alert.alert(title, message, [
+      { text: 'Cancel', style: 'cancel', onPress: () => resolve(false) },
+      { text: action, style: 'destructive', onPress: () => resolve(true) },
+    ], { cancelable: true, onDismiss: () => resolve(false) })
+  );
+}
 
 export function Field({ label, hint, ...props }) {
   return (
@@ -12,18 +23,19 @@ export function Field({ label, hint, ...props }) {
 }
 
 export function Button({ title, onPress, busy, kind = 'primary', disabled, style }) {
-  const ghost = kind === 'ghost';
+  const ghost = kind === 'ghost' || kind === 'danger';
+  const danger = kind === 'danger';
   return (
     <Pressable
       onPress={onPress}
       disabled={busy || disabled}
       accessibilityRole="button"
-      style={({ pressed }) => [s.btn, ghost ? s.btnGhost : s.btnPrimary, (pressed || disabled) && { opacity: 0.7 }, style]}
+      style={({ pressed }) => [s.btn, danger ? s.btnDanger : ghost ? s.btnGhost : s.btnPrimary, (pressed || disabled) && { opacity: 0.7 }, style]}
     >
       {busy ? (
-        <ActivityIndicator color={ghost ? C.accent : '#fff'} />
+        <ActivityIndicator color={danger ? C.danger : ghost ? C.accent : '#fff'} />
       ) : (
-        <Text style={[s.btnText, ghost && { color: C.accent }]}>{title}</Text>
+        <Text style={[s.btnText, ghost && { color: danger ? C.danger : C.accent }]}>{title}</Text>
       )}
     </Pressable>
   );
@@ -58,6 +70,33 @@ export function EventCard({ ev, onPress }) {
   );
 }
 
+// A row of tappable choices (emoji, category, theme, role). options: [{ id, label, color? }]
+export function Chips({ label, options, value, onChange }) {
+  return (
+    <View style={s.field}>
+      {label ? <Text style={s.label}>{label}</Text> : null}
+      <View style={[s.row, { marginTop: 0 }]}>
+        {options.map((o) => {
+          const on = o.id === value;
+          return (
+            <Pressable
+              key={o.id}
+              onPress={() => onChange(o.id)}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: on }}
+              accessibilityLabel={o.a11y || o.label}
+              style={[s.chip, on && { borderColor: C.ink, borderWidth: 2, backgroundColor: '#ECE8FB' }]}
+            >
+              {o.color ? <View style={[s.swatch, { backgroundColor: o.color }]} /> : null}
+              <Text style={[s.chipText, on && { fontWeight: '800' }]}>{o.label}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
 export const Tag = ({ text, color }) => (
   <View style={[s.tag, { borderColor: color }]}><Text style={[s.tagText, { color }]}>{text}</Text></View>
 );
@@ -88,4 +127,10 @@ export const s = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6, flexWrap: 'wrap' },
   tag: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
   tagText: { fontSize: 12, fontWeight: '700' },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingHorizontal: 12, borderRadius: 999, borderWidth: 1, borderColor: C.line, backgroundColor: C.surface },
+  chipText: { fontSize: 15, color: C.ink },
+  swatch: { width: 20, height: 20, borderRadius: 10 },
+  btnDanger: { backgroundColor: 'transparent', borderWidth: 1, borderColor: C.danger },
+  stat: { flexBasis: '30%', flexGrow: 1, backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 12, padding: 10 },
+  statNum: { fontSize: 22, fontWeight: '800', color: C.ink },
 });

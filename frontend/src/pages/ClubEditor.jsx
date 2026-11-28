@@ -14,7 +14,7 @@ const BLANK = { Name: '', Category: 'Academic', Emoji: '⭐', Theme: 'confetti',
 export default function ClubEditor() {
   const { id } = useParams();
   const editing = Boolean(id);
-  const { user } = useAuth();
+  const { user, canCreateClubs } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState(BLANK);
   const [loading, setLoading] = useState(editing);
@@ -24,7 +24,7 @@ export default function ClubEditor() {
   useEffect(() => {
     if (!editing) return;
     api.getClub(id, user.id).then((c) => {
-      if (c.MyRole !== 'officer') return navigate(`/clubs/${id}`, { replace: true });
+      if (!c.CanManage) return navigate(`/clubs/${id}`, { replace: true });
       setForm({ Name: c.Name, Category: c.Category, Emoji: c.Emoji, Theme: c.Theme, Description: c.Description || '' });
       setLoading(false);
     }).catch((err) => { setError(err.message); setLoading(false); });
@@ -52,6 +52,21 @@ export default function ClubEditor() {
     setBusy(true);
     try { await api.deleteClub(id, user.id); navigate('/clubs'); }
     catch (err) { setError(err.message); setBusy(false); }
+  }
+
+  if (!editing && !canCreateClubs) {
+    return (
+      <div className="app">
+        <TopBar />
+        <main className="page">
+          <div className="state state-empty">
+            <h1>Clubs are started by club leaders</h1>
+            <p>Your account can join clubs and RSVP to events. Ask an admin to give you club-leader access to start your own.</p>
+            <Link className="btn btn-quiet" to="/clubs">Browse clubs</Link>
+          </div>
+        </main>
+      </div>
+    );
   }
 
   return (
