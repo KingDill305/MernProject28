@@ -4,10 +4,10 @@ import { router, useFocusEffect } from 'expo-router';
 import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { C, themeOf } from '../../lib/theme';
-import { Empty, Message, Tag, s } from '../../components/ui';
+import { Button, Empty, Message, Tag, s } from '../../components/ui';
 
 export default function Clubs() {
-  const { user } = useAuth();
+  const { user, canCreateClubs } = useAuth();
   const [search, setSearch] = useState('');
   const [query, setQuery] = useState('');
   const [clubs, setClubs] = useState(null);
@@ -47,6 +47,7 @@ export default function Clubs() {
           returnKeyType="search"
           clearButtonMode="while-editing"
         />
+        {canCreateClubs ? <Button title="Start a club" onPress={() => router.push('/club-new')} style={{ marginTop: 10 }} /> : null}
       </View>
       <FlatList
         data={clubs || []}

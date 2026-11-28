@@ -2,6 +2,8 @@ const express = require('express');
 const crypto = require('crypto');
 const mongoose = require('mongoose');
 
+const { isAdmin } = require('../middleware/auth');
+
 const router = express.Router();
 
 const eventSchema = new mongoose.Schema(
@@ -122,7 +124,7 @@ router.get(
           ClubName: club ? club.Name : '',
           MyStatus: mine ? mine.Status : null,
           GoingCount: rsvps.filter((r) => sameId(r.EventId, e._id) && r.Status === 'going').length,
-          CanEdit: club ? isOfficer(club, userId) : false,
+          CanEdit: isAdmin(req) || (club ? isOfficer(club, userId) : false),
         };
       })
     );
@@ -165,7 +167,7 @@ router.get(
       Guests: rsvps
         .filter((r) => r.Status === 'going')
         .map((r) => ({ UserId: r.UserId, Name: names.get(String(r.UserId)) || 'Unknown', PlusOnes: r.PlusOnes })),
-      CanEdit: club ? isOfficer(club, req.query.userId) : false,
+      CanEdit: isAdmin(req) || (club ? isOfficer(club, req.query.userId) : false),
     });
   })
 );
@@ -181,7 +183,7 @@ router.post(
 
     const club = await getClub(ClubId);
     if (!club) return res.status(404).json({ error: 'Club not found' });
-    if (!isOfficer(club, UserId))
+    if (!isOfficer(club, UserId) && !isAdmin(req))
       return res.status(403).json({ error: 'Only officers of this club can create events' });
 
     const ev = await Event.create({
@@ -210,7 +212,7 @@ router.put(
     const ev = await loadEvent(req.params.code, res);
     if (!ev) return;
     const club = await getClub(ev.ClubId);
-    if (!club || !isOfficer(club, UserId))
+    if (!club || (!isOfficer(club, UserId) && !isAdmin(req)))
       return res.status(403).json({ error: 'Only officers of the hosting club can edit' });
 
     for (const k of ['Title', 'Emoji', 'Theme', 'Start', 'End', 'Location', 'Description']) {
@@ -231,7 +233,7 @@ router.delete(
     const ev = await loadEvent(req.params.code, res);
     if (!ev) return;
     const club = await getClub(ev.ClubId);
-    if (!club || !isOfficer(club, UserId))
+    if (!club || (!isOfficer(club, UserId) && !isAdmin(req)))
       return res.status(403).json({ error: 'Only officers of the hosting club can cancel' });
 
     ev.Cancelled = true;

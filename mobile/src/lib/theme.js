@@ -32,3 +32,10 @@ export function formatWhen(iso) {
   const h = d.getHours();
   return `${DAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()} · ${h % 12 || 12}:${pad(d.getMinutes())} ${h < 12 ? 'AM' : 'PM'}`;
 }
+
+// Same lists as the web app (frontend/src/catalog.js and themes.js)
+export const CATEGORIES = ['Academic', 'Arts', 'Cultural', 'Gaming', 'Greek life', 'Service', 'Sports', 'Tech', 'Other'];
+export const CLUB_EMOJIS = ['⭐', '🤖', '🎨', '🎭', '🌍', '🎮', '🏛️', '🤝', '⚽', '💻', '🎵', '📸', '♟️', '🌱'];
+export const EVENT_EMOJIS = ['🎉', '🎂', '🍕', '🎶', '🏀', '🎮', '📚', '🌮', '🏕️', '🎬', '☕', '🪩'];
+export const THEME_IDS = Object.keys(THEMES);
+export const ROLE_LABEL = { student: 'Student', leader: 'Club leader', admin: 'Admin' };

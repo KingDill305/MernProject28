@@ -33,6 +33,9 @@ function RootStack() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="event/[code]" options={{ title: 'Event' }} />
         <Stack.Screen name="club/[id]" options={{ title: 'Club' }} />
+        <Stack.Screen name="club-new" options={{ title: 'Start a club' }} />
+        <Stack.Screen name="event-new" options={{ title: 'New event' }} />
+        <Stack.Screen name="admin-user" options={{ title: 'User' }} />
       </Stack.Protected>
     </Stack>
   );

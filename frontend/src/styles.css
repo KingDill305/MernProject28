@@ -358,6 +358,34 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .club-badge-lg { width: 64px; height: 64px; font-size: 2rem; }
 }
 
+/* ---------- Admin ---------- */
+.page-head-note { font-size: var(--step--1); max-width: 34ch; }
+.topbar-role { font-size: .75rem; }
+.admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; margin-bottom: 1.75rem; }
+.admin-stat { padding: .9rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.admin-stat dt { font-size: var(--step--1); color: var(--muted); }
+.admin-stat dd { font: 800 var(--step-2)/1.1 var(--display); }
+.admin-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.admin-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding: .85rem 1rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+}
+.admin-row-text { flex: 1 1 14rem; min-width: 0; }
+.admin-row-name { font-weight: 700; }
+.admin-row-text .club-row-meta { overflow-wrap: anywhere; }
+.admin-row-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.admin-row-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.dialog {
+  width: min(34rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.5rem;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink);
+  box-shadow: 0 30px 60px rgba(27, 21, 48, .25);
+}
+.dialog::backdrop { background: rgba(27, 21, 48, .45); }
+@media (max-width: 680px) {
+  .admin-row-actions { width: 100%; }
+  .club-row .admin-row-actions { margin-left: calc(56px + 1rem); width: auto; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   /* single column: poster, facts, then RSVP before the description and comments */

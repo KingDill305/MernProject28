@@ -3,8 +3,8 @@ import { ScrollView, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
-import { C } from '../../lib/theme';
-import { Button, s } from '../../components/ui';
+import { C, ROLE_LABEL } from '../../lib/theme';
+import { Button, Tag, s } from '../../components/ui';
 
 export default function Profile() {
   const { user, signOut } = useAuth();
@@ -23,6 +23,10 @@ export default function Profile() {
           <Text style={{ color: '#fff', fontSize: 30, fontWeight: '800' }}>{initials}</Text>
         </View>
         <Text style={[s.h1, { marginTop: 12 }]}>{user.FirstName} {user.LastName}</Text>
+        <Tag text={ROLE_LABEL[user.Role] || 'Student'} color={user.Role === 'admin' ? C.accent : user.Role === 'leader' ? C.going : C.muted} />
+        {user.Role !== 'admin' && user.Role !== 'leader' ? (
+          <Text style={[s.muted, { marginTop: 8, textAlign: 'center' }]}>Want to start a club? Ask an admin for club-leader access.</Text>
+        ) : null}
       </View>
 
       <Text style={s.h2}>My clubs</Text>

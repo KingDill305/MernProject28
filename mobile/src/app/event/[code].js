@@ -4,7 +4,7 @@ import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { C, formatWhen, themeOf } from '../../lib/theme';
-import { Button, Empty, Message, s } from '../../components/ui';
+import { Button, Empty, Message, confirm, s } from '../../components/ui';
 
 const CHOICES = [
   { id: 'going', label: 'Going', color: C.going },
@@ -59,6 +59,14 @@ export default function EventScreen() {
     } finally {
       setPosting(false);
     }
+  }
+
+  async function cancelEvent() {
+    if (!(await confirm('Cancel this event?', 'Guests will see it as cancelled.', 'Cancel event'))) return;
+    setSaving(true);
+    try { await api.cancelEvent(code, user.id); await load(); }
+    catch (err) { setError(err.message); }
+    finally { setSaving(false); }
   }
 
   if (!ev) return <View style={s.screen}>{error ? <Empty text={error} /> : <Empty text="Loading…" />}</View>;
@@ -148,6 +156,10 @@ export default function EventScreen() {
             autoCapitalize="sentences"
           />
           <Button title="Post comment" onPress={post} busy={posting} disabled={!text.trim()} style={{ marginTop: 8 }} />
+
+          {ev.CanEdit && !ev.Cancelled ? (
+            <Button title="Cancel event" kind="danger" onPress={cancelEvent} busy={saving} style={{ marginTop: 28 }} />
+          ) : null}
         </View>
       </ScrollView>
     </KeyboardAvoidingView>

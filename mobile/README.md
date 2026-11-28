@@ -31,10 +31,14 @@ the web app uses. Every call is async `fetch` with JSON bodies (`src/lib/api.js`
 | Clubs tab (search) | `src/app/(tabs)/clubs.js` | `GET /api/clubs?userId&search` |
 | Profile tab (my clubs, log out) | `src/app/(tabs)/profile.js` | `GET /api/clubs?mine=member` |
 | Event details: RSVP, +1s, guest list, comments | `src/app/event/[code].js` | `GET /api/events/:code`, `POST …/rsvp`, `GET/POST …/comments` |
-| Club details: join/leave, events, members | `src/app/club/[id].js` | `GET /api/clubs/:id`, `POST …/join`, `POST …/leave` |
+| Club details: join/leave, events, members; officers: new event, make/remove officer, delete club | `src/app/club/[id].js` | `GET /api/clubs/:id`, `POST …/join`, `POST …/leave`, `POST …/role`, `DELETE /api/clubs/:id` |
+| Start a club (club leaders and admins) | `src/app/club-new.js` | `POST /api/clubs` |
+| New event (club officers) | `src/app/event-new.js` | `POST /api/events` |
+| Admin tab (admins only): stats, users, clubs | `src/app/(tabs)/admin.js` | `GET /api/admin/stats`, `/users`, `/clubs`, `PUT …/role`, `DELETE …` |
+| Add / edit user (admins) | `src/app/admin-user.js` | `POST /api/admin/users`, `PUT /api/admin/users/:id` |
 
-Creating and editing clubs and events is done on the web app (officer tools).
+Officers can also cancel an event from its screen. Editing an event's details is on the web app.
 
-The logged-in user `{ id, FirstName, LastName }` is saved with AsyncStorage, so
+The logged-in user `{ id, FirstName, LastName, Role, token }` is saved with AsyncStorage, so
 the app stays logged in between launches. `src/app/_layout.js` uses
 `Stack.Protected` to show only the login screens until someone logs in.

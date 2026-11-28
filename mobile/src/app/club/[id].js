@@ -4,7 +4,7 @@ import { Stack, router, useFocusEffect, useLocalSearchParams } from 'expo-router
 import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { C, themeOf } from '../../lib/theme';
-import { Button, Empty, EventCard, Message, Tag, s } from '../../components/ui';
+import { Button, Empty, EventCard, Message, Tag, confirm, s } from '../../components/ui';
 
 export default function ClubScreen() {
   const { id } = useLocalSearchParams();
@@ -37,6 +37,20 @@ export default function ClubScreen() {
     }
   }
 
+  async function changeRole(m, Role) {
+    setBusy(true);
+    try { await api.setRole(id, user.id, m.UserId, Role); await load(); }
+    catch (err) { setError(err.message); }
+    finally { setBusy(false); }
+  }
+
+  async function removeClub() {
+    if (!(await confirm(`Delete ${club.Name}?`, 'All of its events, RSVPs and comments are removed too.'))) return;
+    setBusy(true);
+    try { await api.deleteClub(id, user.id); router.back(); }
+    catch (err) { setError(err.message); setBusy(false); }
+  }
+
   if (!club) return <View style={s.screen}><Empty text={error || 'Loading…'} /></View>;
 
   const t = themeOf(club.Theme);
@@ -52,6 +66,10 @@ export default function ClubScreen() {
       <View style={s.pad}>
         <Message error={error} />
         {club.Description ? <Text style={[s.body, { marginBottom: 16 }]}>{club.Description}</Text> : null}
+        {club.CanManage ? (
+          <Button title="New event" busy={busy} style={{ marginBottom: 10 }}
+            onPress={() => router.push({ pathname: '/event-new', params: { clubId: id, clubName: club.Name, theme: club.Theme } })} />
+        ) : null}
         <Button title={club.MyRole ? 'Leave club' : 'Join club'} kind={club.MyRole ? 'ghost' : 'primary'} onPress={toggle} busy={busy} />
 
         <Text style={s.h2}>Upcoming events</Text>
@@ -65,8 +83,16 @@ export default function ClubScreen() {
           <View key={String(m.UserId)} style={[s.row, { marginTop: 0, paddingVertical: 6 }]}>
             <Text style={s.body}>{m.Name}</Text>
             {m.Role === 'officer' ? <Tag text="Officer" color={C.accent} /> : null}
+            {club.CanManage && String(m.UserId) !== String(user.id) ? (
+              <Text style={[s.link, { paddingVertical: 4, marginLeft: 'auto' }]} accessibilityRole="button"
+                onPress={() => changeRole(m, m.Role === 'officer' ? 'member' : 'officer')}>
+                {m.Role === 'officer' ? 'Remove officer' : 'Make officer'}
+              </Text>
+            ) : null}
           </View>
         ))}
+
+        {club.CanManage ? <Button title="Delete club" kind="danger" onPress={removeClub} busy={busy} style={{ marginTop: 24 }} /> : null}
       </View>
     </ScrollView>
   );

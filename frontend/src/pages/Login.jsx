@@ -21,7 +21,7 @@ export default function Login() {
     setBusy(true);
     try {
       const u = await api.login(form.Login.trim(), form.Password);
-      signIn({ id: u.id, FirstName: u.FirstName, LastName: u.LastName });
+      signIn({ id: u.id, FirstName: u.FirstName, LastName: u.LastName, Role: u.Role, token: u.token });
       navigate(from, { replace: true });
     } catch (err) {
       // 401 = wrong credentials, 403 = account exists but email not verified yet

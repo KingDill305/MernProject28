@@ -51,7 +51,7 @@ export default function ClubPage() {
     );
   }
 
-  const officer = club.MyRole === 'officer';
+  const officer = club.CanManage;
   const officers = club.Members.filter((m) => m.Role === 'officer');
   const members = club.Members.filter((m) => m.Role !== 'officer');
 

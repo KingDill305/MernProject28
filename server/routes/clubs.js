@@ -1,6 +1,8 @@
 const express = require('express');
 const mongoose = require('mongoose');
 
+const { requireAuth, canCreateClubs, isAdmin } = require('../middleware/auth');
+
 const router = express.Router();
 
 const memberSchema = new mongoose.Schema(
@@ -64,7 +66,7 @@ router.get(
     if (search) filter.Name = { $regex: escapeRegex(search), $options: 'i' };
     if (category) filter.Category = category;
     if (userId && mine === 'member') filter['Members.UserId'] = userId;
-    if (userId && mine === 'officer')
+    if (userId && mine === 'officer' && !isAdmin(req))
       filter.Members = { $elemMatch: { UserId: userId, Role: 'officer' } };
 
     const clubs = await Club.find(filter).lean();
@@ -115,6 +117,7 @@ router.get(
       Emoji: club.Emoji,
       Theme: club.Theme,
       MyRole: me ? me.Role : null,
+      CanManage: (!!me && me.Role === 'officer') || isAdmin(req),
       Members: club.Members.map((m) => ({
         UserId: m.UserId,
         Name: names.get(String(m.UserId)) || 'Unknown',
@@ -125,13 +128,17 @@ router.get(
   })
 );
 
-// POST /api/clubs  (creator becomes officer)
+// POST /api/clubs  (club leaders and admins only; creator becomes officer)
 router.post(
   '/clubs',
+  requireAuth,
   wrap(async (req, res) => {
-    const { UserId, Name, Description, Category, Emoji, Theme } = req.body || {};
-    if (!UserId || !Name) return res.status(400).json({ error: 'UserId and Name are required' });
+    if (!canCreateClubs(req.user))
+      return res.status(403).json({ error: 'Only club leaders can start clubs. Ask an admin for access.' });
+    const { Name, Description, Category, Emoji, Theme } = req.body || {};
+    if (!Name || !String(Name).trim()) return res.status(400).json({ error: 'Name is required' });
 
+    const UserId = req.user._id;
     const club = await Club.create({
       Name,
       Description,
@@ -154,7 +161,7 @@ router.put(
 
     const club = await loadClub(req.params.id, res);
     if (!club) return;
-    if (!isOfficer(club, UserId)) return res.status(403).json({ error: 'Officers only' });
+    if (!isOfficer(club, UserId) && !isAdmin(req)) return res.status(403).json({ error: 'Officers only' });
 
     for (const k of ['Name', 'Description', 'Category', 'Emoji', 'Theme']) {
       if (fields[k] !== undefined) club[k] = fields[k];
@@ -173,7 +180,7 @@ router.delete(
 
     const club = await loadClub(req.params.id, res);
     if (!club) return;
-    if (!isOfficer(club, UserId)) return res.status(403).json({ error: 'Officers only' });
+    if (!isOfficer(club, UserId) && !isAdmin(req)) return res.status(403).json({ error: 'Officers only' });
 
     const { Event, RSVP, Comment } = mongoose.models;
     if (Event) {
@@ -234,7 +241,7 @@ router.post(
 
     const club = await loadClub(req.params.id, res);
     if (!club) return;
-    if (!isOfficer(club, UserId)) return res.status(403).json({ error: 'Officers only' });
+    if (!isOfficer(club, UserId) && !isAdmin(req)) return res.status(403).json({ error: 'Officers only' });
 
     const target = findMember(club, MemberId);
     if (!target) return res.status(404).json({ error: 'Member not found' });
