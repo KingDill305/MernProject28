@@ -27,20 +27,20 @@ export default function ForgotPassword() {
 
   if (sent) {
     return (
-      <AuthLayout title="Check your email" intro={`If ${email.trim()} belongs to an account, a reset link is on its way. It works for one hour.`}>
-        <p className="auth-switch"><Link to="/login">Back to log in</Link></p>
+      <AuthLayout title="Check Your Email" intro={`If ${email.trim()} belongs to an account, a reset link is on its way. It works for one hour.`}>
+        <p className="auth-switch"><Link to="/login">Back to Log In</Link></p>
       </AuthLayout>
     );
   }
 
   return (
-    <AuthLayout title="Reset your password" intro="Enter your account email and we’ll send you a link to choose a new password.">
+    <AuthLayout title="Reset Your Password" intro="Enter your account email and we’ll send you a link to choose a new password.">
       <form className="form" onSubmit={submit} noValidate>
         <Field label="Email" name="Email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
         <FormMessage error={error} />
-        <button className="btn btn-primary" disabled={busy}>{busy ? 'Sending…' : 'Send reset link'}</button>
+        <button className="btn btn-primary" disabled={busy}>{busy ? 'Sending…' : 'Send Reset Link'}</button>
       </form>
-      <p className="auth-switch"><Link to="/login">Back to log in</Link></p>
+      <p className="auth-switch"><Link to="/login">Back to Log In</Link></p>
     </AuthLayout>
   );
 }

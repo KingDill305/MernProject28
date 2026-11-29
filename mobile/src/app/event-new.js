@@ -78,7 +78,7 @@ export default function NewEvent() {
         <Field label="Details" value={form.Description} onChangeText={set('Description')} multiline autoCapitalize="sentences"
           style={[s.input, { minHeight: 100, textAlignVertical: 'top' }]} placeholder="What to expect, what to bring, food…" />
         <Message error={error} />
-        <Button title="Post event" onPress={save} busy={busy} />
+        <Button title="Post Event" onPress={save} busy={busy} />
       </ScrollView>
     </KeyboardAvoidingView>
   );

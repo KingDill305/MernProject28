@@ -67,12 +67,12 @@ export default function ClubScreen() {
         <Message error={error} />
         {club.Description ? <Text style={[s.body, { marginBottom: 16 }]}>{club.Description}</Text> : null}
         {club.CanManage ? (
-          <Button title="New event" busy={busy} style={{ marginBottom: 10 }}
+          <Button title="New Event" busy={busy} style={{ marginBottom: 10 }}
             onPress={() => router.push({ pathname: '/event-new', params: { clubId: id, clubName: club.Name, theme: club.Theme } })} />
         ) : null}
-        <Button title={club.MyRole ? 'Leave club' : 'Join club'} kind={club.MyRole ? 'ghost' : 'primary'} onPress={toggle} busy={busy} />
+        <Button title={club.MyRole ? 'Leave Club' : 'Join Club'} kind={club.MyRole ? 'ghost' : 'primary'} onPress={toggle} busy={busy} />
 
-        <Text style={s.h2}>Upcoming events</Text>
+        <Text style={s.h2}>Upcoming Events</Text>
         {club.Events.length === 0 ? <Text style={s.muted}>Nothing scheduled.</Text> : null}
         {club.Events.map((e) => (
           <EventCard key={e.Code} ev={{ ...e, ClubName: club.Name }} onPress={() => router.push(`/event/${e.Code}`)} />
@@ -86,13 +86,13 @@ export default function ClubScreen() {
             {club.CanManage && String(m.UserId) !== String(user.id) ? (
               <Text style={[s.link, { paddingVertical: 4, marginLeft: 'auto' }]} accessibilityRole="button"
                 onPress={() => changeRole(m, m.Role === 'officer' ? 'member' : 'officer')}>
-                {m.Role === 'officer' ? 'Remove officer' : 'Make officer'}
+                {m.Role === 'officer' ? 'Remove Officer' : 'Make Officer'}
               </Text>
             ) : null}
           </View>
         ))}
 
-        {club.CanManage ? <Button title="Delete club" kind="danger" onPress={removeClub} busy={busy} style={{ marginTop: 24 }} /> : null}
+        {club.CanManage ? <Button title="Delete Club" kind="danger" onPress={removeClub} busy={busy} style={{ marginTop: 24 }} /> : null}
       </View>
     </ScrollView>
   );

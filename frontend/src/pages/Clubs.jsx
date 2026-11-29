@@ -48,19 +48,19 @@ export default function Clubs() {
         <div className="page-head">
           <h1 className="page-title">Clubs</h1>
           {canCreateClubs
-            ? <Link to="/clubs/new" className="btn btn-primary">Start a club</Link>
+            ? <Link to="/clubs/new" className="btn btn-primary">Start a Club</Link>
             : <p className="muted page-head-note">Want to start a club? Ask an admin for club-leader access.</p>}
         </div>
 
         <div className="toolbar">
           <div className="search">
-            <label htmlFor="club-search" className="visually-hidden">Search clubs</label>
-            <input id="club-search" type="search" placeholder="Search clubs" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <label htmlFor="club-search" className="visually-hidden">Search Clubs</label>
+            <input id="club-search" type="search" placeholder="Search Clubs" value={search} onChange={(e) => setSearch(e.target.value)} />
           </div>
           <div className="select-wrap">
             <label htmlFor="club-category" className="visually-hidden">Category</label>
             <select id="club-category" value={category} onChange={(e) => setCategory(e.target.value)}>
-              <option value="">All categories</option>
+              <option value="">All Categories</option>
               {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
@@ -79,7 +79,7 @@ export default function Clubs() {
           <div className="state state-empty">
             <h2>{search || category || mineOnly ? 'No clubs match' : 'No clubs yet'}</h2>
             <p>{search || category || mineOnly ? 'Try a different search or category.' : canCreateClubs ? 'Be the first to start one.' : 'Club leaders haven’t added any clubs yet.'}</p>
-            {canCreateClubs && <Link to="/clubs/new" className="btn btn-primary">Start a club</Link>}
+            {canCreateClubs && <Link to="/clubs/new" className="btn btn-primary">Start a Club</Link>}
           </div>
         )}
 

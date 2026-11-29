@@ -48,8 +48,8 @@ export default function Register() {
 
   if (done && done.email) {
     return (
-      <AuthLayout title="Check your email" intro={`We sent a verification link to ${done.email}. Open it to activate your account, then log in.`}>
-        <p className="auth-switch"><Link className="btn btn-primary" to="/login" state={{ from }}>Go to log in</Link></p>
+      <AuthLayout title="Check Your Email" intro={`We sent a verification link to ${done.email}. Open it to activate your account, then log in.`}>
+        <p className="auth-switch"><Link className="btn btn-primary" to="/login" state={{ from }}>Go to Log In</Link></p>
         <p className="auth-links">
           Didn’t get it? <ResendLink email={done.email} />
         </p>
@@ -59,14 +59,14 @@ export default function Register() {
 
   if (done) {
     return (
-      <AuthLayout title="Account created" intro="You’re all set. Log in with the username and password you just chose.">
-        <p className="auth-switch"><Link className="btn btn-primary" to="/login" state={{ from }}>Go to log in</Link></p>
+      <AuthLayout title="Account Created" intro="You’re all set. Log in with the username and password you just chose.">
+        <p className="auth-switch"><Link className="btn btn-primary" to="/login" state={{ from }}>Go to Log In</Link></p>
       </AuthLayout>
     );
   }
 
   return (
-    <AuthLayout title="Create your account" intro="Join clubs and RSVP to events on campus.">
+    <AuthLayout title="Create Your Account" intro="Join clubs and RSVP to events on campus.">
       <form className="form" onSubmit={submit} noValidate>
         <div className="field-row">
           <Field label="First name" name="FirstName" autoComplete="given-name" value={form.FirstName} onChange={update} />
@@ -77,9 +77,9 @@ export default function Register() {
         <Field label="Password" name="Password" type="password" autoComplete="new-password" hint="At least 8 characters." value={form.Password} onChange={update} />
         <Field label="Confirm password" name="Confirm" type="password" autoComplete="new-password" value={form.Confirm} onChange={update} />
         <FormMessage error={error} />
-        <button className="btn btn-primary" disabled={busy}>{busy ? 'Creating account…' : 'Create account'}</button>
+        <button className="btn btn-primary" disabled={busy}>{busy ? 'Creating account…' : 'Create Account'}</button>
       </form>
-      <p className="auth-switch">Already have an account? <Link to="/login" state={{ from }}>Log in</Link></p>
+      <p className="auth-switch">Already have an account? <Link to="/login" state={{ from }}>Log In</Link></p>
     </AuthLayout>
   );
 }
@@ -92,5 +92,5 @@ export function ResendLink({ email }) {
   }
   if (state === 'sent') return <span role="status">Sent another link.</span>;
   if (state === 'failed') return <span role="alert">Couldn’t resend right now. Try again in a minute.</span>;
-  return <button type="button" className="link-button" onClick={resend} disabled={state === 'sending'}>Send it again</button>;
+  return <button type="button" className="link-button" onClick={resend} disabled={state === 'sending'}>Send It Again</button>;
 }

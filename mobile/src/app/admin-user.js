@@ -8,7 +8,7 @@ import { Button, Chips, Field, Message, s } from '../components/ui';
 
 const ROLES = [
   { id: 'student', label: 'Student' },
-  { id: 'leader', label: 'Club leader' },
+  { id: 'leader', label: 'Club Leader' },
   { id: 'admin', label: 'Admin' },
 ];
 
@@ -52,7 +52,7 @@ export default function AdminUser() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={90}>
-      <Stack.Screen options={{ title: existing ? 'Edit user' : 'Add user' }} />
+      <Stack.Screen options={{ title: existing ? 'Edit User' : 'Add User' }} />
       <ScrollView style={s.screen} contentContainerStyle={s.pad} keyboardShouldPersistTaps="handled">
         <Field label="First name" value={form.FirstName} onChangeText={set('FirstName')} autoCapitalize="words" />
         <Field label="Last name" value={form.LastName} onChangeText={set('LastName')} autoCapitalize="words" />
@@ -72,12 +72,12 @@ export default function AdminUser() {
         )}
         {existing ? (
           <View style={[s.row, { justifyContent: 'space-between', marginBottom: 14 }]}>
-            <Text style={s.label}>Email verified</Text>
-            <Switch value={form.Verified} onValueChange={set('Verified')} trackColor={{ true: C.accent }} accessibilityLabel="Email verified" />
+            <Text style={s.label}>Email Verified</Text>
+            <Switch value={form.Verified} onValueChange={set('Verified')} trackColor={{ true: C.accent }} accessibilityLabel="Email Verified" />
           </View>
         ) : null}
         <Message error={error} />
-        <Button title={existing ? 'Save changes' : 'Create user'} onPress={save} busy={busy} />
+        <Button title={existing ? 'Save Changes' : 'Create User'} onPress={save} busy={busy} />
       </ScrollView>
     </KeyboardAvoidingView>
   );

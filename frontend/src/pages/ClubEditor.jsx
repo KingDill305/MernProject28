@@ -5,6 +5,7 @@ import ClubBadge from '../components/ClubBadge.jsx';
 import Field, { FormMessage } from '../components/Field.jsx';
 import { ThemePicker, EmojiPicker } from '../components/Pickers.jsx';
 import { CATEGORIES, CLUB_EMOJIS } from '../catalog.js';
+import ConfirmButton from '../components/ConfirmButton.jsx';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 
@@ -48,7 +49,6 @@ export default function ClubEditor() {
   }
 
   async function remove() {
-    if (!window.confirm('Delete this club and all of its events? This can’t be undone.')) return;
     setBusy(true);
     try { await api.deleteClub(id, user.id); navigate('/clubs'); }
     catch (err) { setError(err.message); setBusy(false); }
@@ -62,7 +62,7 @@ export default function ClubEditor() {
           <div className="state state-empty">
             <h1>Clubs are started by club leaders</h1>
             <p>Your account can join clubs and RSVP to events. Ask an admin to give you club-leader access to start your own.</p>
-            <Link className="btn btn-quiet" to="/clubs">Browse clubs</Link>
+            <Link className="btn btn-quiet" to="/clubs">Browse Clubs</Link>
           </div>
         </main>
       </div>
@@ -76,7 +76,7 @@ export default function ClubEditor() {
         <form className="form" onSubmit={submit} noValidate>
           <div className="editor-head">
             <ClubBadge club={form} size="lg" />
-            <h1 className="page-title">{editing ? 'Edit club' : 'Start a club'}</h1>
+            <h1 className="page-title">{editing ? 'Edit Club' : 'Start a Club'}</h1>
           </div>
           {loading ? <p role="status">Loading…</p> : (
             <>
@@ -90,9 +90,9 @@ export default function ClubEditor() {
                 placeholder="What you do, when you meet, who can join" />
               <FormMessage error={error} />
               <div className="form-actions">
-                <button className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : editing ? 'Save changes' : 'Create club'}</button>
+                <button className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : editing ? 'Save Changes' : 'Create Club'}</button>
                 <Link className="btn btn-quiet" to={editing ? `/clubs/${id}` : '/clubs'}>Cancel</Link>
-                {editing && <button type="button" className="btn btn-danger push-right" disabled={busy} onClick={remove}>Delete club</button>}
+                {editing && <ConfirmButton className="btn btn-danger push-right" disabled={busy} question="Delete this club and all its events?" onConfirm={remove}>Delete Club</ConfirmButton>}
               </div>
             </>
           )}

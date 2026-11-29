@@ -8,8 +8,8 @@ import { Empty, EventCard, Message, s } from '../../components/ui';
 
 // Same four views as the web feed
 const VIEWS = [
-  { id: 'all', label: 'All campus', empty: 'No upcoming events yet.' },
-  { id: 'clubs', label: 'My clubs', empty: 'Nothing coming up from your clubs. Join some on the Clubs tab.' },
+  { id: 'all', label: 'All Campuses', empty: 'No upcoming events yet.' },
+  { id: 'clubs', label: 'My Clubs', empty: 'Nothing coming up from your clubs. Join some on the Clubs tab.' },
   { id: 'going', label: 'Going', empty: 'You haven’t RSVP’d Going to anything yet.' },
   { id: 'past', label: 'Past', empty: 'No past events.' },
 ];

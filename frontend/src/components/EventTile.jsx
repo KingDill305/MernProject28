@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Poster from './Poster.jsx';
 
-const STATUS_LABEL = { going: 'Going', maybe: 'Maybe', no: 'Can’t go' };
+const STATUS_LABEL = { going: 'Going', maybe: 'Maybe', no: 'Can’t Go' };
 
 export function EventGrid({ events, level = 3 }) {
   return (

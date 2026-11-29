@@ -38,4 +38,4 @@ export const CATEGORIES = ['Academic', 'Arts', 'Cultural', 'Gaming', 'Greek life
 export const CLUB_EMOJIS = ['⭐', '🤖', '🎨', '🎭', '🌍', '🎮', '🏛️', '🤝', '⚽', '💻', '🎵', '📸', '♟️', '🌱'];
 export const EVENT_EMOJIS = ['🎉', '🎂', '🍕', '🎶', '🏀', '🎮', '📚', '🌮', '🏕️', '🎬', '☕', '🪩'];
 export const THEME_IDS = Object.keys(THEMES);
-export const ROLE_LABEL = { student: 'Student', leader: 'Club leader', admin: 'Admin' };
+export const ROLE_LABEL = { student: 'Student', leader: 'Club Leader', admin: 'Admin' };

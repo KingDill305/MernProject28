@@ -9,7 +9,7 @@ import { Button, Empty, Message, confirm, s } from '../../components/ui';
 const CHOICES = [
   { id: 'going', label: 'Going', color: C.going },
   { id: 'maybe', label: 'Maybe', color: C.maybe },
-  { id: 'no', label: 'Can’t go', color: C.danger },
+  { id: 'no', label: 'Can’t Go', color: C.danger },
 ];
 
 export default function EventScreen() {
@@ -62,7 +62,7 @@ export default function EventScreen() {
   }
 
   async function cancelEvent() {
-    if (!(await confirm('Cancel this event?', 'Guests will see it as cancelled.', 'Cancel event'))) return;
+    if (!(await confirm('Cancel this event?', 'Guests will see it as cancelled.', 'Cancel Event'))) return;
     setSaving(true);
     try { await api.cancelEvent(code, user.id); await load(); }
     catch (err) { setError(err.message); }
@@ -149,16 +149,16 @@ export default function EventScreen() {
             style={[s.input, { marginTop: 8, minHeight: 60, textAlignVertical: 'top' }]}
             value={text}
             onChangeText={setText}
-            placeholder="Add a comment"
+            placeholder="Add a Comment"
             placeholderTextColor={C.muted}
-            accessibilityLabel="Add a comment"
+            accessibilityLabel="Add a Comment"
             multiline
             autoCapitalize="sentences"
           />
-          <Button title="Post comment" onPress={post} busy={posting} disabled={!text.trim()} style={{ marginTop: 8 }} />
+          <Button title="Post Comment" onPress={post} busy={posting} disabled={!text.trim()} style={{ marginTop: 8 }} />
 
           {ev.CanEdit && !ev.Cancelled ? (
-            <Button title="Cancel event" kind="danger" onPress={cancelEvent} busy={saving} style={{ marginTop: 28 }} />
+            <Button title="Cancel Event" kind="danger" onPress={cancelEvent} busy={saving} style={{ marginTop: 28 }} />
           ) : null}
         </View>
       </ScrollView>

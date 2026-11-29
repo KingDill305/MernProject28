@@ -24,8 +24,8 @@ function RootStack() {
       {/* Logged out: only the account screens exist */}
       <Stack.Protected guard={!user}>
         <Stack.Screen name="login" options={{ headerShown: false }} />
-        <Stack.Screen name="register" options={{ title: 'Create account' }} />
-        <Stack.Screen name="forgot-password" options={{ title: 'Reset password' }} />
+        <Stack.Screen name="register" options={{ title: 'Create Account' }} />
+        <Stack.Screen name="forgot-password" options={{ title: 'Reset Password' }} />
       </Stack.Protected>
 
       {/* Logged in */}
@@ -33,8 +33,8 @@ function RootStack() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="event/[code]" options={{ title: 'Event' }} />
         <Stack.Screen name="club/[id]" options={{ title: 'Club' }} />
-        <Stack.Screen name="club-new" options={{ title: 'Start a club' }} />
-        <Stack.Screen name="event-new" options={{ title: 'New event' }} />
+        <Stack.Screen name="club-new" options={{ title: 'Start a Club' }} />
+        <Stack.Screen name="event-new" options={{ title: 'New Event' }} />
         <Stack.Screen name="admin-user" options={{ title: 'User' }} />
       </Stack.Protected>
     </Stack>

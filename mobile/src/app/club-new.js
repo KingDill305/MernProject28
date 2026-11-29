@@ -53,7 +53,7 @@ export default function NewClub() {
         <Field label="About the club" value={form.Description} onChangeText={set('Description')} multiline autoCapitalize="sentences"
           style={[s.input, { minHeight: 100, textAlignVertical: 'top' }]} placeholder="What you do, when you meet, who can join" />
         <Message error={error} />
-        <Button title="Create club" onPress={save} busy={busy} />
+        <Button title="Create Club" onPress={save} busy={busy} />
         <Text style={[s.muted, { marginTop: 10, color: C.muted }]}>You’ll be the club’s first officer.</Text>
       </ScrollView>
     </KeyboardAvoidingView>

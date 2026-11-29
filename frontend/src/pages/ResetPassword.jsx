@@ -41,8 +41,8 @@ export default function ResetPassword() {
 
   if (done) {
     return (
-      <AuthLayout title="Password changed" intro="Log in with your new password.">
-        <p className="auth-switch"><Link className="btn btn-primary" to="/login">Go to log in</Link></p>
+      <AuthLayout title="Password Changed" intro="Log in with your new password.">
+        <p className="auth-switch"><Link className="btn btn-primary" to="/login">Go to Log In</Link></p>
       </AuthLayout>
     );
   }

@@ -11,7 +11,7 @@ import { useAuth } from '../auth.jsx';
 const CHOICES = [
   { id: 'going', label: 'Going', emoji: '👍' },
   { id: 'maybe', label: 'Maybe', emoji: '🤔' },
-  { id: 'no', label: 'Can’t go', emoji: '😢' },
+  { id: 'no', label: 'Can’t Go', emoji: '😢' },
 ];
 
 const timeAgo = (d) => {
@@ -51,9 +51,9 @@ export default function EventPage() {
         <main className="page">
           {status === 'loading' ? <p className="state" role="status">Loading event…</p> : (
             <div className="state state-empty">
-              <h1>Event not found</h1>
+              <h1>Event Not Found</h1>
               <p role="alert">{error}</p>
-              <Link className="btn btn-quiet" to="/events">See campus events</Link>
+              <Link className="btn btn-quiet" to="/events">See Campus Events</Link>
             </div>
           )}
         </main>
@@ -88,7 +88,7 @@ export default function EventPage() {
               <ShareButton onCopied={() => setNotice('Link copied.')} />
               <a className="btn btn-quiet btn-sm" href={googleCalendarUrl(ev)} target="_blank" rel="noreferrer">Add to Google Calendar</a>
               <button type="button" className="btn btn-quiet btn-sm" onClick={() => downloadIcs(ev)}>Download .ics</button>
-              {ev.CanEdit && <Link className="btn btn-quiet btn-sm" to={`/e/${code}/edit`}>Edit event</Link>}
+              {ev.CanEdit && <Link className="btn btn-quiet btn-sm" to={`/e/${code}/edit`}>Edit Event</Link>}
             </div>
 
             <Comments code={code} cancelled={ev.Cancelled} />
@@ -116,7 +116,7 @@ function ShareButton({ onCopied }) {
       window.prompt('Copy this link:', window.location.href);
     }
   }
-  return <button type="button" className="btn btn-theme btn-sm" onClick={copy}>{copied ? 'Link copied' : 'Copy link'}</button>;
+  return <button type="button" className="btn btn-theme btn-sm" onClick={copy}>{copied ? 'Link copied' : 'Copy Link'}</button>;
 }
 
 function RsvpBox({ ev, onChange }) {
@@ -135,7 +135,7 @@ function RsvpBox({ ev, onChange }) {
         <h2 className="panel-title">Are you going?</h2>
         <p>Log in to RSVP and join the conversation.</p>
         <Link className="btn btn-theme" to="/login" state={{ from: `/e/${ev.Code}` }}>Log in to RSVP</Link>
-        <p className="panel-foot">New here? <Link to="/register" state={{ from: `/e/${ev.Code}` }}>Create an account</Link></p>
+        <p className="panel-foot">New here? <Link to="/register" state={{ from: `/e/${ev.Code}` }}>Create an Account</Link></p>
       </section>
     );
   }
@@ -166,7 +166,7 @@ function RsvpBox({ ev, onChange }) {
       </div>
       {current && current !== 'no' && (
         <div className="plus-ones">
-          <label htmlFor="plus-ones">Bringing guests</label>
+          <label htmlFor="plus-ones">Bringing Guests</label>
           <div className="stepper">
             <button type="button" aria-label="One fewer guest" disabled={busy || plusOnes === 0}
               onClick={() => { const n = plusOnes - 1; setPlusOnes(n); choose(current, n); }}>−</button>
@@ -185,7 +185,7 @@ function GuestList({ guests = [], counts = {} }) {
   const groups = CHOICES.map((c) => ({ ...c, people: guests.filter((g) => g.Status === c.id) })).filter((g) => g.people.length);
   return (
     <section className="panel" aria-labelledby="guests-title">
-      <h2 id="guests-title" className="panel-title">Guest list</h2>
+      <h2 id="guests-title" className="panel-title">Guest List</h2>
       <p className="guest-counts">
         <strong>{counts.going || 0}</strong> going <strong>{counts.maybe || 0}</strong> maybe <strong>{counts.no || 0}</strong> can’t go
       </p>
@@ -253,7 +253,7 @@ function Comments({ code, cancelled }) {
         <form className="comment-form" onSubmit={post}>
           <label htmlFor="comment" className="visually-hidden">Write a comment</label>
           <textarea id="comment" rows={2} maxLength={500} placeholder="Write a comment" value={text} onChange={(e) => setText(e.target.value)} />
-          <button className="btn btn-theme btn-sm" disabled={busy || !text.trim()}>{busy ? 'Posting…' : 'Post comment'}</button>
+          <button className="btn btn-theme btn-sm" disabled={busy || !text.trim()}>{busy ? 'Posting…' : 'Post Comment'}</button>
         </form>
       )}
       <FormMessage error={error} />

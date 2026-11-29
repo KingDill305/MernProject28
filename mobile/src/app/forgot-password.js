@@ -28,7 +28,7 @@ export default function ForgotPassword() {
       <Text style={[s.muted, { marginBottom: 16 }]}>We’ll email you a link to choose a new password.</Text>
       <Field label="Email" value={email} onChangeText={setEmail} keyboardType="email-address" autoComplete="email" onSubmitEditing={submit} />
       <Message error={error} info={info} />
-      <Button title="Send reset link" onPress={submit} busy={busy} />
+      <Button title="Send Reset Link" onPress={submit} busy={busy} />
     </ScrollView>
   );
 }

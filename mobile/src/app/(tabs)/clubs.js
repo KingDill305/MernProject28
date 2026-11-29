@@ -42,12 +42,12 @@ export default function Clubs() {
           onChangeText={setSearch}
           placeholder="Search clubs by name"
           placeholderTextColor={C.muted}
-          accessibilityLabel="Search clubs"
+          accessibilityLabel="Search Clubs"
           autoCapitalize="none"
           returnKeyType="search"
           clearButtonMode="while-editing"
         />
-        {canCreateClubs ? <Button title="Start a club" onPress={() => router.push('/club-new')} style={{ marginTop: 10 }} /> : null}
+        {canCreateClubs ? <Button title="Start a Club" onPress={() => router.push('/club-new')} style={{ marginTop: 10 }} /> : null}
       </View>
       <FlatList
         data={clubs || []}
