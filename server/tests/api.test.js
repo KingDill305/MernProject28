@@ -21,7 +21,9 @@ beforeAll(async () => {
   });
   // The first run downloads a MongoDB binary (a few hundred MB), so allow up to 10 minutes.
   mongo = await MongoMemoryServer.create();
-  await mongoose.connect(mongo.getUri());
+  // The MongoDB driver loads `os` with a dynamic import(), which Jest blocks; when it fails
+  // the driver sends an empty handshake and mongod refuses the connection. Hand it `os` directly.
+  await mongoose.connect(mongo.getUri(), { runtimeAdapters: { os: require('os') } });
 }, 10 * 60 * 1000);
 
 afterAll(async () => {
