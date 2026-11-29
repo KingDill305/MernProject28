@@ -48,6 +48,30 @@ Create these from the Admin page → **Add user** (they skip email verification)
 
 Keep a fresh email inbox handy for the "register + verify email" step.
 
+## Before you present: checklist
+
+Run these the day before, on the real domain (the class rule is no localhost demos).
+
+- [ ] **Deployed?** `curl -i https://mern.lampkaushalpagadala.com/api/me` returns **401**, not 404.
+      A 404 means the droplet is still on the old code: do the one-time setup above.
+- [ ] You can log in as `admin` and see **Admin** in the top bar.
+- [ ] `leader1` and `student1` exist (see the table above), plus one spare club with an upcoming event.
+- [ ] A fresh email inbox is open in a browser tab for the verification step.
+- [ ] The mobile app (emulator or phone) is logged in as `student1` and points at the domain.
+- [ ] SwaggerHub is open with the API spec loaded and an admin token copied.
+- [ ] `cd server && npm test` passes on your laptop (39 tests). Screenshot it as a backup slide.
+- [ ] Lighthouse (Chrome DevTools, desktop and mobile) on the login and events pages: 95+ on performance and accessibility.
+- [ ] Slides and a screen recording of this demo are on a USB stick, in case the Wi-Fi fails.
+
+## 12-minute run of show
+
+| Time | Who | What |
+|---|---|---|
+| 0:00–3:00 | everyone | Title, members and roles, tech stack, Gantt, ERD, use case, class and sequence diagrams (quickly) |
+| 3:00–9:00 | demo drivers | Steps 1–7 below |
+| 9:00–10:30 | everyone | Good, bad, ugly; advice to future students; AI disclosure |
+| 10:30–12:00 | everyone | Questions slide |
+
 ## Demo script (about 6 minutes of the 12)
 
 **1. Email verification + password reset (web, ~1 min)**
@@ -85,6 +109,19 @@ with `Authorization: Bearer <token>` (401 without it, 403 with a student's token
 
 **7. Unit tests (~15 s)**
 `cd server && npm test`: every endpoint has at least one test, including all the admin routes.
+
+## What each demo step proves (rubric)
+
+| Rubric item | Where you show it |
+|---|---|
+| Email verification on sign-up (5) | Step 1: register, blocked login, click the email link |
+| Password recovery (5) | Step 1: Forgot password, then the reset email |
+| API endpoint via SwaggerHub (5) | Step 6 |
+| Unit tests, one per endpoint (5) | Step 7 |
+| Web app, all key features (10) | Steps 2–4 |
+| Mobile app, all key features (10) | Step 5 |
+| Remote database, domain name, DigitalOcean | Point at the URL bar; mention MongoDB Atlas |
+| Extra credit: extra integrations | Resend email, Google Calendar and .ics export, JWT roles |
 
 ## Quick API check with curl
 
