@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1320" viewBox="0 0 1600 1320" font-family="'Segoe UI', Arial, sans-serif">
+<defs>
+    <marker id="solid" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L13 7 L1 13 Z" fill="#1B1530"/></marker>
+    <marker id="openh" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L13 7 L1 13" fill="none" stroke="#1B1530" stroke-width="1.8"/></marker></defs>
+<rect width="1600" height="1320" fill="#FFFFFF"/>
+<text x="50" y="54" font-size="32" fill="#1B1530" font-weight="700">Sequence Diagram: Sign Up, Verify Email, Log In</text>
+<text x="50" y="84" font-size="17" fill="#5E5873">How a new student gets an account. Solid arrows are requests, dashed arrows are answers.</text>
+<rect x="20" y="260" width="1560" height="408" rx="10" fill="#F6F3FF"/><text x="34" y="282" font-size="15" fill="#5B2EFF" font-weight="700">1. Sign up</text><rect x="20" y="674" width="1560" height="254" rx="10" fill="#FAFAFD"/><text x="34" y="696" font-size="15" fill="#5B2EFF" font-weight="700">2. Verify email</text><rect x="20" y="934" width="1560" height="332" rx="10" fill="#F6F3FF"/><text x="34" y="956" font-size="15" fill="#5B2EFF" font-weight="700">3. Log in</text><line x1="190" x2="190" y1="242" y2="1300" stroke="#C9C2E8" stroke-width="2" stroke-dasharray="8 6"/><line x1="450" x2="450" y1="202" y2="1300" stroke="#C9C2E8" stroke-width="2" stroke-dasharray="8 6"/><line x1="790" x2="790" y1="202" y2="1300" stroke="#C9C2E8" stroke-width="2" stroke-dasharray="8 6"/><line x1="1110" x2="1110" y1="202" y2="1300" stroke="#C9C2E8" stroke-width="2" stroke-dasharray="8 6"/><line x1="1430" x2="1430" y1="202" y2="1300" stroke="#C9C2E8" stroke-width="2" stroke-dasharray="8 6"/><g stroke="#1B1530" stroke-width="2.5" fill="none">
+    <circle cx="190" cy="122" r="16" fill="#FFFFFF"/>
+    <path d="M190 138 V178 M164 152 H216 M190 178 L170 212 M190 178 L210 212"/></g><text x="190" y="238" font-size="17" fill="#1B1530" font-weight="700" text-anchor="middle"></text><text x="190" y="234" font-size="17" fill="#1B1530" font-weight="700" text-anchor="middle">Student</text><rect x="325" y="140" width="250" height="62" rx="10" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="450" y="167" font-size="17" fill="#1B1530" font-weight="700" text-anchor="middle">Web / mobile app</text><text x="450" y="190" font-size="13.5" fill="#5E5873" text-anchor="middle">React · React Native</text><rect x="665" y="140" width="250" height="62" rx="10" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="790" y="167" font-size="17" fill="#1B1530" font-weight="700" text-anchor="middle">Express API</text><text x="790" y="190" font-size="13.5" fill="#5E5873" text-anchor="middle">Node.js on DigitalOcean</text><rect x="985" y="140" width="250" height="62" rx="10" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="1110" y="167" font-size="17" fill="#1B1530" font-weight="700" text-anchor="middle">MongoDB Atlas</text><text x="1110" y="190" font-size="13.5" fill="#5E5873" text-anchor="middle">users collection</text><rect x="1305" y="140" width="250" height="62" rx="10" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="1430" y="167" font-size="17" fill="#1B1530" font-weight="700" text-anchor="middle">Resend</text><text x="1430" y="190" font-size="13.5" fill="#5E5873" text-anchor="middle">email service</text><path d="M190 298 L448 298" fill="none" stroke="#1B1530" stroke-width="1.8" marker-end="url(#solid)"/>
+<text x="320" y="290" font-size="14.5" fill="#1B1530" text-anchor="middle">Fill in the sign-up form</text>
+<path d="M450 344 L788 344" fill="none" stroke="#1B1530" stroke-width="1.8" marker-end="url(#solid)"/>
+<text x="620" y="336" font-size="14.5" fill="#1B1530" text-anchor="middle">POST /api/register  {name, login, email, password}</text>
+<path d="M790 390 L1108 390" fill="none" stroke="#1B1530" stroke-width="1.8" marker-end="url(#solid)"/>
+<text x="950" y="382" font-size="14.5" fill="#1B1530" text-anchor="middle">Is the login or email already taken?</text>
+<path d="M1110 436 L792 436" fill="none" stroke="#1B1530" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#openh)"/>
+<text x="950" y="428" font-size="14.5" fill="#1B1530" text-anchor="middle">No</text>
+<path d="M790 482 L836 482 L836 508 L792 508" fill="none" stroke="#1B1530" stroke-width="1.8" marker-end="url(#solid)"/>
+<text x="846" y="500" font-size="14.5" fill="#1B1530">Hash password (bcrypt), make a 24-hour verify token</text>
+<path d="M790 544 L1108 544" fill="none" stroke="#1B1530" stroke-width="1.8" marker-end="url(#solid)"/>
+<text x="950" y="536" font-size="14.5" fill="#1B1530" text-anchor="middle">Save user  (Verified: false)</text>
+<path d="M790 590 L1428 590" fill="none" stroke="#1B1530" stroke-width="1.8" marker-end="url(#solid)"/>
+<text x="1110" y="582" font-size="14.5" fill="#1B1530" text-anchor="middle">Send verification email with link</text>
+<path d="M790 636 L452 636" fill="none" stroke="#1B1530" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#openh)"/>
+<text x="620" y="628" font-size="14.5" fill="#1B1530" text-anchor="middle">201 Created: “Check your email”</text>
+<path d="M1430 712 L192 712" fill="none" stroke="#1B1530" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#openh)"/>
+<text x="810" y="704" font-size="14.5" fill="#1B1530" text-anchor="middle">Email: “Verify your Quad account” (link)</text>
+<path d="M190 758 L448 758" fill="none" stroke="#1B1530" stroke-width="1.8" marker-end="url(#solid)"/>
+<text x="320" y="750" font-size="14.5" fill="#1B1530" text-anchor="middle">Click the link  /verify-email?token=…</text>
+<path d="M450 804 L788 804" fill="none" stroke="#1B1530" stroke-width="1.8" marker-end="url(#solid)"/>
+<text x="620" y="796" font-size="14.5" fill="#1B1530" text-anchor="middle">POST /api/verify-email  {token}</text>
+<path d="M790 850 L1108 850" fill="none" stroke="#1B1530" stroke-width="1.8" marker-end="url(#solid)"/>
+<text x="950" y="842" font-size="14.5" fill="#1B1530" text-anchor="middle">Find user by token (not expired); set Verified: true</text>
+<path d="M790 896 L452 896" fill="none" stroke="#1B1530" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#openh)"/>
+<text x="620" y="888" font-size="14.5" fill="#1B1530" text-anchor="middle">200 Email verified</text>
+<path d="M190 972 L448 972" fill="none" stroke="#1B1530" stroke-width="1.8" marker-end="url(#solid)"/>
+<text x="320" y="964" font-size="14.5" fill="#1B1530" text-anchor="middle">Enter username and password</text>
+<path d="M450 1018 L788 1018" fill="none" stroke="#1B1530" stroke-width="1.8" marker-end="url(#solid)"/>
+<text x="620" y="1010" font-size="14.5" fill="#1B1530" text-anchor="middle">POST /api/login  {Login, Password}</text>
+<path d="M790 1064 L1108 1064" fill="none" stroke="#1B1530" stroke-width="1.8" marker-end="url(#solid)"/>
+<text x="950" y="1056" font-size="14.5" fill="#1B1530" text-anchor="middle">Find user by Login</text>
+<path d="M790 1110 L836 1110 L836 1136 L792 1136" fill="none" stroke="#1B1530" stroke-width="1.8" marker-end="url(#solid)"/>
+<text x="846" y="1128" font-size="14.5" fill="#1B1530">bcrypt.compare; 403 if email not verified</text>
+<path d="M790 1172 L452 1172" fill="none" stroke="#1B1530" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#openh)"/>
+<text x="620" y="1164" font-size="14.5" fill="#1B1530" text-anchor="middle">200 {id, Role, token (JWT)}</text>
+<path d="M450 1218 L496 1218 L496 1244 L452 1244" fill="none" stroke="#1B1530" stroke-width="1.8" marker-end="url(#solid)"/>
+<text x="506" y="1236" font-size="14.5" fill="#1B1530">Save token; send “Authorization: Bearer” on every request</text>
+</svg>

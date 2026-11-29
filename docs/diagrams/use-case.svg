@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" font-family="'Segoe UI', Arial, sans-serif">
+<defs>
+    <marker id="open" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L13 7 L1 13" fill="none" stroke="#6B6484" stroke-width="1.8"/></marker>
+    <marker id="gen" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L19 10 L1 19 Z" fill="#FFFFFF" stroke="#1B1530" stroke-width="2"/></marker></defs>
+<rect width="1600" height="960" fill="#FFFFFF"/>
+<text x="50" y="54" font-size="32" fill="#1B1530" font-weight="700">Use Case Diagram</text>
+<text x="50" y="84" font-size="17" fill="#5E5873">Who can do what in Quad. Roles: Student, Club Leader, Admin.</text>
+<rect x="300" y="110" width="1000" height="830" rx="14" fill="none" stroke="#1B1530" stroke-width="2"/>
+<text x="322" y="142" font-size="18" fill="#1B1530" font-weight="700">Quad (web and mobile app)</text>
+<ellipse cx="500" cy="200" rx="175" ry="30" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="500" y="205" font-size="15" fill="#1B1530" text-anchor="middle">Register and verify email</text>
+<ellipse cx="500" cy="290" rx="175" ry="30" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="500" y="295" font-size="15" fill="#1B1530" text-anchor="middle">Reset forgotten password</text>
+<ellipse cx="500" cy="380" rx="175" ry="30" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="500" y="385" font-size="15" fill="#1B1530" text-anchor="middle">Log in</text>
+<ellipse cx="500" cy="470" rx="175" ry="30" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="500" y="475" font-size="15" fill="#1B1530" text-anchor="middle">Browse and search clubs</text>
+<ellipse cx="500" cy="560" rx="175" ry="30" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="500" y="565" font-size="15" fill="#1B1530" text-anchor="middle">Join or leave a club</text>
+<ellipse cx="500" cy="650" rx="175" ry="30" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="500" y="655" font-size="15" fill="#1B1530" text-anchor="middle">View the event feed</text>
+<ellipse cx="500" cy="740" rx="175" ry="30" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="500" y="745" font-size="15" fill="#1B1530" text-anchor="middle">RSVP: Going / Maybe / Can’t Go</text>
+<ellipse cx="500" cy="830" rx="175" ry="30" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="500" y="835" font-size="15" fill="#1B1530" text-anchor="middle">Comment on an event</text>
+<ellipse cx="1110" cy="190" rx="175" ry="30" fill="#EEF7F8" stroke="#5B2EFF" stroke-width="1.8"/><text x="1110" y="195" font-size="15" fill="#1B1530" text-anchor="middle">Send email (verification / reset)</text>
+<ellipse cx="1110" cy="330" rx="175" ry="30" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="1110" y="335" font-size="15" fill="#1B1530" text-anchor="middle">Start a club</text>
+<ellipse cx="1110" cy="410" rx="175" ry="30" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="1110" y="415" font-size="15" fill="#1B1530" text-anchor="middle">Post, edit or cancel events</text>
+<ellipse cx="1110" cy="490" rx="175" ry="30" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="1110" y="495" font-size="15" fill="#1B1530" text-anchor="middle">Make a member an officer</text>
+<ellipse cx="1110" cy="620" rx="175" ry="30" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="1110" y="625" font-size="15" fill="#1B1530" text-anchor="middle">View site stats</text>
+<ellipse cx="1110" cy="700" rx="175" ry="30" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="1110" y="705" font-size="15" fill="#1B1530" text-anchor="middle">Add, edit or delete users</text>
+<ellipse cx="1110" cy="780" rx="175" ry="30" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="1110" y="785" font-size="15" fill="#1B1530" text-anchor="middle">Grant or revoke club leader</text>
+<ellipse cx="1110" cy="860" rx="175" ry="30" fill="#F3F0FF" stroke="#5B2EFF" stroke-width="1.8"/><text x="1110" y="865" font-size="15" fill="#1B1530" text-anchor="middle">Delete any club</text>
+<g stroke="#1B1530" stroke-width="2.5" fill="none">
+    <circle cx="140" cy="469" r="16" fill="#FFFFFF"/>
+    <path d="M140 485 V525 M114 499 H166 M140 525 L120 559 M140 525 L160 559"/></g><text x="140" y="585" font-size="17" fill="#1B1530" font-weight="700" text-anchor="middle">Student</text>
+<path d="M172 500 L325 200" fill="none" stroke="#6B6484" stroke-width="1.8"/>
+<path d="M172 500 L325 290" fill="none" stroke="#6B6484" stroke-width="1.8"/>
+<path d="M172 500 L325 380" fill="none" stroke="#6B6484" stroke-width="1.8"/>
+<path d="M172 500 L325 470" fill="none" stroke="#6B6484" stroke-width="1.8"/>
+<path d="M172 500 L325 560" fill="none" stroke="#6B6484" stroke-width="1.8"/>
+<path d="M172 500 L325 650" fill="none" stroke="#6B6484" stroke-width="1.8"/>
+<path d="M172 500 L325 740" fill="none" stroke="#6B6484" stroke-width="1.8"/>
+<path d="M172 500 L325 830" fill="none" stroke="#6B6484" stroke-width="1.8"/>
+<g stroke="#1B1530" stroke-width="2.5" fill="none">
+    <circle cx="1460" cy="364" r="16" fill="#FFFFFF"/>
+    <path d="M1460 380 V420 M1434 394 H1486 M1460 420 L1440 454 M1460 420 L1480 454"/></g><text x="1460" y="480" font-size="17" fill="#1B1530" font-weight="700" text-anchor="middle">Club Leader</text>
+<path d="M1428 395 L1285 330" fill="none" stroke="#6B6484" stroke-width="1.8"/>
+<path d="M1428 395 L1285 410" fill="none" stroke="#6B6484" stroke-width="1.8"/>
+<path d="M1428 395 L1285 490" fill="none" stroke="#6B6484" stroke-width="1.8"/>
+<g stroke="#1B1530" stroke-width="2.5" fill="none">
+    <circle cx="1460" cy="704" r="16" fill="#FFFFFF"/>
+    <path d="M1460 720 V760 M1434 734 H1486 M1460 760 L1440 794 M1460 760 L1480 794"/></g><text x="1460" y="820" font-size="17" fill="#1B1530" font-weight="700" text-anchor="middle">Admin</text>
+<path d="M1428 735 L1285 620" fill="none" stroke="#6B6484" stroke-width="1.8"/>
+<path d="M1428 735 L1285 700" fill="none" stroke="#6B6484" stroke-width="1.8"/>
+<path d="M1428 735 L1285 780" fill="none" stroke="#6B6484" stroke-width="1.8"/>
+<path d="M1428 735 L1285 860" fill="none" stroke="#6B6484" stroke-width="1.8"/>
+<rect x="1385" y="160" width="190" height="62" rx="8" fill="#EEF7F8" stroke="#00727D" stroke-width="2"/>
+<text x="1480" y="186" font-size="13" fill="#00727D" text-anchor="middle">«system»</text>
+<text x="1480" y="208" font-size="15" fill="#1B1530" font-weight="700" text-anchor="middle">Email service (Resend)</text>
+<path d="M1385 190 L1285 190" fill="none" stroke="#6B6484" stroke-width="1.8"/>
+<path d="M675 200 L935 192" fill="none" stroke="#6B6484" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="805" y="186" font-size="14" fill="#5E5873" text-anchor="middle">«include»</text>
+<path d="M669 282 L965 212" fill="none" stroke="#6B6484" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="860" y="282" font-size="14" fill="#5E5873" text-anchor="middle">«include»</text>
+<path d="M1460 678 L1460 486" fill="none" stroke="#1B1530" stroke-width="2" marker-end="url(#gen)"/>
+<text x="1472" y="590" font-size="14" fill="#5E5873">is a</text>
+<path d="M693 600 H911 L931 620 V800 H693 Z" fill="#FFF8E6" stroke="#B7791F" stroke-width="1.5"/>
+<text x="708" y="630" font-size="14.5" fill="#1B1530" font-weight="700">Roles build on each other:</text>
+<text x="708" y="658" font-size="14.5" fill="#1B1530">A Club Leader can do</text>
+<text x="708" y="684" font-size="14.5" fill="#1B1530">everything a Student can.</text>
+<text x="708" y="710" font-size="14.5" fill="#1B1530">An Admin can do everything</text>
+<text x="708" y="736" font-size="14.5" fill="#1B1530">a Club Leader can, plus</text>
+<text x="708" y="762" font-size="14.5" fill="#1B1530">manage users and clubs.</text>
+</svg>
