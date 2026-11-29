@@ -91,11 +91,11 @@ export default function Admin() {
             onChangeText={setSearch}
             placeholder="Search name, username or email"
             placeholderTextColor={C.muted}
-            accessibilityLabel="Search users"
+            accessibilityLabel="Search Users"
             autoCapitalize="none"
           />
           <Chips options={FILTERS} value={role} onChange={setRole} />
-          <Button title="Add user" onPress={() => router.push('/admin-user')} style={{ marginBottom: 12 }} />
+          <Button title="Add User" onPress={() => router.push('/admin-user')} style={{ marginBottom: 12 }} />
         </>
       ) : null}
       <Message error={error} info={info} />
@@ -122,7 +122,7 @@ export default function Admin() {
                 <Text style={s.cardMeta} numberOfLines={2}>Officers: {c.Officers.join(', ') || 'none'}</Text>
               </View>
             </Pressable>
-            <Button title="Delete club" kind="danger" busy={busyId === c._id} onPress={() => removeClub(c)} />
+            <Button title="Delete Club" kind="danger" busy={busyId === c._id} onPress={() => removeClub(c)} />
           </View>
         )}
       />
@@ -154,11 +154,11 @@ export default function Admin() {
             </View>
             <View style={[s.row, { marginTop: 0 }]}>
               {u.Role === 'student' ? (
-                <Button title="Make club leader" busy={busy} style={{ flex: 1 }}
+                <Button title="Make Club Leader" busy={busy} style={{ flex: 1 }}
                   onPress={() => act(u._id, () => api.adminSetRole(u._id, 'leader'), `${name(u)} can now start clubs.`)} />
               ) : null}
               {u.Role === 'leader' ? (
-                <Button title="Revoke leader" kind="danger" busy={busy} style={{ flex: 1 }}
+                <Button title="Revoke Leader" kind="danger" busy={busy} style={{ flex: 1 }}
                   onPress={() => act(u._id, () => api.adminSetRole(u._id, 'student'), `${name(u)} can no longer start clubs.`)} />
               ) : null}
               <Button title="Edit" kind="ghost" style={{ flex: 1 }}

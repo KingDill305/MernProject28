@@ -29,7 +29,7 @@ export default function Profile() {
         ) : null}
       </View>
 
-      <Text style={s.h2}>My clubs</Text>
+      <Text style={s.h2}>My Clubs</Text>
       {clubs.length === 0 ? (
         <Text style={s.muted}>You haven’t joined any clubs yet.</Text>
       ) : (
@@ -40,7 +40,7 @@ export default function Profile() {
         ))
       )}
 
-      <Button title="Log out" kind="ghost" onPress={signOut} style={{ marginTop: 32 }} />
+      <Button title="Log Out" kind="ghost" onPress={signOut} style={{ marginTop: 32 }} />
     </ScrollView>
   );
 }

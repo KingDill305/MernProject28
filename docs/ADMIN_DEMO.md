@@ -36,9 +36,40 @@ cd ~/MernProject28/server && node scripts/make-admin.js <your-login>
 
 Everyone already logged in must log in once more (old sessions have no token).
 
+## Practice on your own computer
+
+Runs the whole site locally with a throwaway practice database: no database password needed,
+nothing touches the live site, and everything is wiped when you stop it.
+
+```bash
+cd server && npm run dev:local      # terminal 1: practice API with the UCF sample data
+cd frontend && npm run dev          # terminal 2: website at http://localhost:5173
+```
+
+Terminal 1 prints three ready-to-use logins (`admin`, `leader1`, `student1`) and their
+practice password. Verification and password-reset emails are printed in terminal 1
+instead of being sent, so you can copy the link from there.
+Remember the class rule: the real presentation must use the live site, not localhost.
+
+## Sample UCF clubs and events
+
+Fill the site with 13 real UCF organizations (Knight Hacks, Hack@UCF, SHPE, SWE, Pre-Med AMSA,
+FSA, Knight-Thon, Volunteer UCF, CAB, Club Rugby, Rock Climbing, Ultimate, Transfer Knights)
+and about 36 made-up events over the next three weeks: general body meetings, socials,
+workshops, practices and games, with RSVPs and comments already on them.
+
+```bash
+cd ~/MernProject28/server && node scripts/seed-ucf.js --officer leader1
+```
+
+`--officer leader1` makes your demo leader an officer of every sample club, so they can post
+events for them. Leave it off if you don't want that. Event dates are counted from the day you
+run it, so run it a day or two before presenting. Running it again adds nothing new.
+To remove all the sample data: `node scripts/seed-ucf.js --reset`.
+
 ## Accounts to prepare before presenting
 
-Create these from the Admin page → **Add user** (they skip email verification):
+Create these from the Admin page → **Add User** (they skip email verification):
 
 | Username | Role | Used for |
 |---|---|---|
@@ -81,27 +112,27 @@ Run these the day before, on the real domain (the class rule is no localhost dem
 
 **2. Admin page (web, ~2 min)** (log in as `admin`)
 1. Click **Admin** in the top bar. Point out the stats cards.
-2. Search for the account you just registered. Click **Make club leader**.
+2. Search for the account you just registered. Click **Make Club Leader**.
 3. Click **Edit** on a user, change their name, save. Show the role dropdown.
-4. **Add user**: create a quick account to show admin-created accounts.
+4. **Add User**: create a quick account to show admin-created accounts.
 5. Click **Delete** on that account, confirm.
 6. Switch to the **Clubs** tab: every club with its officers; admins can edit or delete any club.
 
 **3. Club leader (web, ~1.5 min)** (log in as `leader1`)
-1. Clubs → **Start a club**. Pick an icon and color, create it. You're its officer.
-2. **New event** on the club page, fill it in, watch the poster preview, post it.
-3. Log in as a student and show there is no "Start a club" button,
+1. Clubs → **Start a Club**. Pick an icon and color, create it. You're its officer.
+2. **New Event** on the club page, fill it in, watch the poster preview, post it.
+3. Log in as a student and show there is no "Start a Club" button,
    just "Ask an admin for club-leader access".
 
 **4. Revoke (web, ~30 s)**
-Back as admin, **Revoke leader** on `leader1`. Their existing clubs stay,
+Back as admin, **Revoke Leader** on `leader1`. Their existing clubs stay,
 but they can no longer start new ones (the server returns 403).
 
 **5. Mobile (~1.5 min)**
-1. As `student1`: Clubs tab → open the new club → **Join** → open the event → RSVP **Going** → comment.
+1. As `student1`: Clubs tab → open the new club → **Join Club** → open the event → RSVP **Going** → comment.
 2. As `admin`: the **Admin** tab appears (hidden for everyone else). Make someone a club
    leader from the phone and show it on the web page after a refresh.
-3. As `leader1` (or after re-granting): Clubs tab → **Start a club**, club → **New event**.
+3. As `leader1` (or after re-granting): Clubs tab → **Start a Club**, club → **New Event**.
 
 **6. SwaggerHub (~30 s)**
 Show `POST /api/login` returning `token` and `Role`, then `GET /api/admin/users`

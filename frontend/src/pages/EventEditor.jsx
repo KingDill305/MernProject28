@@ -6,6 +6,7 @@ import Field, { FormMessage } from '../components/Field.jsx';
 import { ThemePicker, EmojiPicker } from '../components/Pickers.jsx';
 import { EMOJIS } from '../themes.js';
 import { toDateInput, toTimeInput, fromInputs } from '../dates.js';
+import ConfirmButton from '../components/ConfirmButton.jsx';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 
@@ -76,7 +77,6 @@ export default function EventEditor() {
   }
 
   async function cancelEvent() {
-    if (!window.confirm('Cancel this event? Guests will see it as cancelled.')) return;
     setBusy(true);
     try {
       await api.cancelEvent(code, user.id);
@@ -97,7 +97,7 @@ export default function EventEditor() {
           <div className="state state-empty">
             <h1>Events are posted by clubs</h1>
             <p>You need to be an officer of a club to post an event. {canCreateClubs ? 'Start a club, or ask' : 'Ask'} an officer of yours to make you one.</p>
-            {canCreateClubs ? <Link className="btn btn-primary" to="/clubs/new">Start a club</Link> : <Link className="btn btn-quiet" to="/clubs">Browse clubs</Link>}
+            {canCreateClubs ? <Link className="btn btn-primary" to="/clubs/new">Start a Club</Link> : <Link className="btn btn-quiet" to="/clubs">Browse Clubs</Link>}
           </div>
         </main>
       </div>
@@ -115,7 +115,7 @@ export default function EventEditor() {
         </div>
 
         <form className="form editor-form" onSubmit={submit} noValidate>
-          <h1 className="page-title">{editing ? 'Edit event' : 'New event'}</h1>
+          <h1 className="page-title">{editing ? 'Edit Event' : 'New Event'}</h1>
           {loading ? <p role="status">Loading…</p> : (
             <>
               {editing ? (
@@ -140,13 +140,13 @@ export default function EventEditor() {
               <FormMessage error={error} />
               <div className="form-actions">
                 <button className="btn btn-primary" disabled={busy}>
-                  {busy ? 'Saving…' : editing ? 'Save changes' : 'Post event'}
+                  {busy ? 'Saving…' : editing ? 'Save Changes' : 'Post Event'}
                 </button>
                 <Link className="btn btn-quiet" to={editing ? `/e/${code}` : '/events'}>Cancel</Link>
                 {editing && (
-                  <button type="button" className="btn btn-danger push-right" disabled={busy} onClick={cancelEvent}>
-                    Cancel event
-                  </button>
+                  <ConfirmButton className="btn btn-danger push-right" disabled={busy} question="Cancel this event for all guests?" confirmLabel="Yes, Cancel It" onConfirm={cancelEvent}>
+                    Cancel Event
+                  </ConfirmButton>
                 )}
               </div>
             </>

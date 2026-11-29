@@ -41,9 +41,9 @@ export default function ClubPage() {
         <main className="page">
           {status === 'loading' ? <p className="state" role="status">Loading club…</p> : (
             <div className="state state-empty">
-              <h1>Club not found</h1>
+              <h1>Club Not Found</h1>
               <p role="alert">{error}</p>
-              <Link className="btn btn-quiet" to="/clubs">Browse clubs</Link>
+              <Link className="btn btn-quiet" to="/clubs">Browse Clubs</Link>
             </div>
           )}
         </main>
@@ -69,16 +69,16 @@ export default function ClubPage() {
             <p className="club-row-meta">{club.Category}, {club.Members.length} {club.Members.length === 1 ? 'member' : 'members'}</p>
           </div>
           <div className="club-hero-actions">
-            {officer && <Link className="btn btn-theme" to={`/events/new?club=${club._id}`}>New event</Link>}
-            {officer && <Link className="btn btn-quiet" to={`/clubs/${club._id}/edit`}>Edit club</Link>}
+            {officer && <Link className="btn btn-theme" to={`/events/new?club=${club._id}`}>New Event</Link>}
+            {officer && <Link className="btn btn-quiet" to={`/clubs/${club._id}/edit`}>Edit Club</Link>}
             {!club.MyRole && (
               <button type="button" className="btn btn-theme" disabled={busy} onClick={() => act(() => api.joinClub(club._id, user.id), `You joined ${club.Name}.`)}>
-                Join club
+                Join Club
               </button>
             )}
             {club.MyRole && (
               <button type="button" className="btn btn-quiet" disabled={busy} onClick={() => act(() => api.leaveClub(club._id, user.id), `You left ${club.Name}.`)}>
-                Leave club
+                Leave Club
               </button>
             )}
           </div>
@@ -89,7 +89,7 @@ export default function ClubPage() {
 
         <div className="club-layout">
           <section aria-labelledby="club-events">
-            <h2 id="club-events" className="section-title">Upcoming events</h2>
+            <h2 id="club-events" className="section-title">Upcoming Events</h2>
             {club.Events.length === 0
               ? <p className="muted">{officer ? 'Nothing scheduled. Post the club’s next event so members can RSVP.' : 'Nothing scheduled yet.'}</p>
               : <EventGrid events={club.Events.map((e) => ({ ClubName: club.Name, ClubId: club._id, ...e }))} />}
@@ -121,7 +121,7 @@ function MemberGroup({ title, people, officer, self, onRole, busy }) {
             <span className="member-name">{p.Name}{p.UserId === self && <span className="muted"> (you)</span>}</span>
             {officer && p.UserId !== self && (
               <button type="button" className="link-button member-action" disabled={busy} onClick={() => onRole(p)}>
-                {promote ? 'Make officer' : 'Remove officer'}<span className="visually-hidden"> for {p.Name}</span>
+                {promote ? 'Make Officer' : 'Remove Officer'}<span className="visually-hidden"> for {p.Name}</span>
               </button>
             )}
           </li>

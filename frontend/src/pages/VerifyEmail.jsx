@@ -21,7 +21,7 @@ export default function VerifyEmail() {
 
   const copy = {
     checking: ['Verifying your email', 'One moment…'],
-    done: ['Email verified', 'Your account is active. Log in to find your clubs.'],
+    done: ['Email Verified', 'Your account is active. Log in to find your clubs.'],
     failed: ['This link didn’t work', `${error} Links expire after 24 hours; log in to request a new one.`],
     missing: ['This link is incomplete', 'Open the link straight from the verification email, or copy the whole address.'],
   }[state];
@@ -29,7 +29,7 @@ export default function VerifyEmail() {
   return (
     <AuthLayout title={copy[0]} intro={copy[1]}>
       {state !== 'checking' && (
-        <p className="auth-switch"><Link className="btn btn-primary" to="/login">Go to log in</Link></p>
+        <p className="auth-switch"><Link className="btn btn-primary" to="/login">Go to Log In</Link></p>
       )}
     </AuthLayout>
   );

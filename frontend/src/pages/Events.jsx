@@ -6,16 +6,16 @@ import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 
 const VIEWS = [
-  { id: 'all', label: 'All campus' },
-  { id: 'clubs', label: 'My clubs' },
+  { id: 'all', label: 'All Campuses' },
+  { id: 'clubs', label: 'My Clubs' },
   { id: 'going', label: 'Going' },
   { id: 'past', label: 'Past' },
 ];
 
 const EMPTY = {
-  all: ['No upcoming events yet', 'When clubs post events they show up here.', { to: '/clubs', label: 'Browse clubs' }],
-  clubs: ['Nothing from your clubs yet', 'Join a few clubs to see their events here.', { to: '/clubs', label: 'Browse clubs' }],
-  going: ['You haven’t RSVP’d to anything', 'Open an event and tap Going or Maybe to save it here.', { to: '/events', label: 'See all campus events', view: 'all' }],
+  all: ['No upcoming events yet', 'When clubs post events they show up here.', { to: '/clubs', label: 'Browse Clubs' }],
+  clubs: ['Nothing from your clubs yet', 'Join a few clubs to see their events here.', { to: '/clubs', label: 'Browse Clubs' }],
+  going: ['You haven’t RSVP’d to anything', 'Open an event and tap Going or Maybe to save it here.', { to: '/events', label: 'See All Campus Events', view: 'all' }],
   past: ['No past events', 'Events you went to or your clubs hosted show up here afterward.', null],
 };
 
@@ -49,7 +49,7 @@ export default function Events() {
       <main className="page">
         <div className="page-head">
           <h1 className="page-title">Events</h1>
-          {isOfficer && <Link to="/events/new" className="btn btn-primary">New event</Link>}
+          {isOfficer && <Link to="/events/new" className="btn btn-primary">New Event</Link>}
         </div>
         <div className="tabs" role="group" aria-label="Show events">
           {VIEWS.map((v) => (
@@ -64,7 +64,7 @@ export default function Events() {
         {status === 'error' && (
           <div className="state">
             <p role="alert">Couldn’t load events. {error}</p>
-            <button type="button" className="btn btn-quiet" onClick={() => setReload((n) => n + 1)}>Try again</button>
+            <button type="button" className="btn btn-quiet" onClick={() => setReload((n) => n + 1)}>Try Again</button>
           </div>
         )}
 

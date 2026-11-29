@@ -60,15 +60,15 @@ export default function Register() {
   if (done) {
     return (
       <ScrollView style={s.screen} contentContainerStyle={s.pad}>
-        <Text style={s.h1}>{done.email ? 'Check your email' : 'Account created'}</Text>
+        <Text style={s.h1}>{done.email ? 'Check Your Email' : 'Account Created'}</Text>
         <Text style={[s.body, { marginBottom: 20 }]}>
           {done.email
             ? `We sent a verification link to ${done.email}. Open it to activate your account, then log in.`
             : 'You’re all set. Log in with the username and password you just chose.'}
         </Text>
         <Message error={error} info={info} />
-        <Button title="Go to log in" onPress={() => router.back()} />
-        {done.email ? <Button title="Resend the email" kind="ghost" onPress={resend} style={{ marginTop: 10 }} /> : null}
+        <Button title="Go to Log In" onPress={() => router.back()} />
+        {done.email ? <Button title="Resend the Email" kind="ghost" onPress={resend} style={{ marginTop: 10 }} /> : null}
       </ScrollView>
     );
   }
@@ -84,7 +84,7 @@ export default function Register() {
         <Field label="Password" value={form.Password} onChangeText={set('Password')} secureTextEntry autoComplete="new-password" hint="At least 8 characters." />
         <Field label="Confirm password" value={form.Confirm} onChangeText={set('Confirm')} secureTextEntry autoComplete="new-password" />
         <Message error={error} />
-        <Button title="Create account" onPress={submit} busy={busy} />
+        <Button title="Create Account" onPress={submit} busy={busy} />
       </ScrollView>
     </KeyboardAvoidingView>
   );

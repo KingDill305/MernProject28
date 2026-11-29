@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import TopBar from '../components/TopBar.jsx';
 import ClubBadge from '../components/ClubBadge.jsx';
 import Field, { FormMessage } from '../components/Field.jsx';
+import ConfirmButton from '../components/ConfirmButton.jsx';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 
-const ROLE_LABEL = { student: 'Student', leader: 'Club leader', admin: 'Admin' };
+const ROLE_LABEL = { student: 'Student', leader: 'Club Leader', admin: 'Admin' };
 const ROLE_PILL = { student: 'pill-no', leader: 'pill-going', admin: 'pill-host' };
 const BLANK = { FirstName: '', LastName: '', Login: '', Email: '', Password: '', Role: 'student', Verified: true };
 
@@ -32,11 +33,11 @@ export default function Admin() {
         {stats && (
           <dl className="admin-stats">
             <Stat label="Users" value={stats.users} />
-            <Stat label="Club leaders" value={stats.leaders} />
+            <Stat label="Club Leaders" value={stats.leaders} />
             <Stat label="Admins" value={stats.admins} />
             <Stat label="Unverified" value={stats.unverified} />
             <Stat label="Clubs" value={stats.clubs} />
-            <Stat label="Upcoming events" value={stats.upcomingEvents} />
+            <Stat label="Upcoming Events" value={stats.upcomingEvents} />
           </dl>
         )}
 
@@ -92,29 +93,26 @@ function UsersPanel({ onDone }) {
   }
 
   const name = (u) => `${u.FirstName} ${u.LastName}`;
-  const remove = (u) => {
-    if (!window.confirm(`Delete ${name(u)}? Their club memberships, RSVPs and comments are removed too.`)) return;
-    act(u, () => api.adminDeleteUser(u._id), `${name(u)} was deleted.`);
-  };
+  const remove = (u) => act(u, () => api.adminDeleteUser(u._id), `${name(u)} was deleted.`);
 
   return (
     <section aria-labelledby="admin-users">
       <h2 id="admin-users" className="visually-hidden">Users</h2>
       <div className="toolbar">
         <div className="search">
-          <label htmlFor="user-search" className="visually-hidden">Search users</label>
+          <label htmlFor="user-search" className="visually-hidden">Search Users</label>
           <input id="user-search" type="search" placeholder="Search by name, username or email" value={search} onChange={(e) => setSearch(e.target.value)} />
         </div>
         <div className="select-wrap">
           <label htmlFor="user-role" className="visually-hidden">Role</label>
           <select id="user-role" value={role} onChange={(e) => setRole(e.target.value)}>
-            <option value="">All roles</option>
+            <option value="">All Roles</option>
             <option value="student">Students</option>
-            <option value="leader">Club leaders</option>
+            <option value="leader">Club Leaders</option>
             <option value="admin">Admins</option>
           </select>
         </div>
-        <button type="button" className="btn btn-primary" onClick={() => setEditing('new')}>Add user</button>
+        <button type="button" className="btn btn-primary" onClick={() => setEditing('new')}>Add User</button>
       </div>
 
       <FormMessage error={error} />
@@ -146,22 +144,22 @@ function UsersPanel({ onDone }) {
                   {u.Role === 'student' && (
                     <button type="button" className="btn btn-quiet btn-sm" disabled={busy}
                       onClick={() => act(u, () => api.adminSetRole(u._id, 'leader'), `${name(u)} can now start clubs.`)}>
-                      Make club leader<span className="visually-hidden">: {name(u)}</span>
+                      Make Club Leader<span className="visually-hidden">: {name(u)}</span>
                     </button>
                   )}
                   {u.Role === 'leader' && (
                     <button type="button" className="btn btn-danger btn-sm" disabled={busy}
                       onClick={() => act(u, () => api.adminSetRole(u._id, 'student'), `${name(u)} can no longer start clubs.`)}>
-                      Revoke leader<span className="visually-hidden">: {name(u)}</span>
+                      Revoke Leader<span className="visually-hidden">: {name(u)}</span>
                     </button>
                   )}
                   <button type="button" className="btn btn-quiet btn-sm" disabled={busy} onClick={() => setEditing(u)}>
                     Edit<span className="visually-hidden"> {name(u)}</span>
                   </button>
                   {!self && (
-                    <button type="button" className="btn btn-danger btn-sm" disabled={busy} onClick={() => remove(u)}>
+                    <ConfirmButton disabled={busy} question={`Delete ${name(u)}?`} onConfirm={() => remove(u)}>
                       Delete<span className="visually-hidden"> {name(u)}</span>
-                    </button>
+                    </ConfirmButton>
                   )}
                 </div>
               </li>
@@ -225,7 +223,7 @@ function UserDialog({ user, self, onClose, onSaved }) {
   return (
     <dialog ref={ref} className="dialog" aria-labelledby="user-dialog-title" onCancel={(e) => { e.preventDefault(); onClose(); }}>
       <form className="form" onSubmit={submit} noValidate>
-        <h2 id="user-dialog-title" className="section-title">{creating ? 'Add user' : `Edit ${user.FirstName} ${user.LastName}`}</h2>
+        <h2 id="user-dialog-title" className="section-title">{creating ? 'Add User' : `Edit ${user.FirstName} ${user.LastName}`}</h2>
         <div className="field-row">
           <Field label="First name" name="FirstName" value={form.FirstName} onChange={update} autoComplete="off" />
           <Field label="Last name" name="LastName" value={form.LastName} onChange={update} autoComplete="off" />
@@ -237,18 +235,18 @@ function UserDialog({ user, self, onClose, onSaved }) {
         <Field label="Role" as="select" name="Role" value={form.Role} onChange={update} disabled={self}
           hint={self ? 'You can’t change your own role.' : 'Club leaders can start clubs and post events for them.'}>
           <option value="student">Student</option>
-          <option value="leader">Club leader</option>
+          <option value="leader">Club Leader</option>
           <option value="admin">Admin</option>
         </Field>
         {!creating && (
           <label className="check">
             <input type="checkbox" name="Verified" checked={form.Verified} onChange={update} />
-            Email verified
+            Email Verified
           </label>
         )}
         <FormMessage error={error} />
         <div className="form-actions">
-          <button className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : creating ? 'Create user' : 'Save changes'}</button>
+          <button className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : creating ? 'Create User' : 'Save Changes'}</button>
           <button type="button" className="btn btn-quiet" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -269,7 +267,6 @@ function ClubsPanel({ onDone }) {
   useEffect(() => { load(); }, [load]);
 
   async function remove(c) {
-    if (!window.confirm(`Delete ${c.Name}? Its ${c.EventCount} events, RSVPs and comments are removed too.`)) return;
     setBusyId(c._id);
     try { await api.adminDeleteClub(c._id); await load(); onDone(`${c.Name} was deleted.`); }
     catch (err) { setError(err.message); }
@@ -296,9 +293,9 @@ function ClubsPanel({ onDone }) {
               </div>
               <div className="admin-row-actions">
                 <Link className="btn btn-quiet btn-sm" to={`/clubs/${c._id}/edit`}>Edit<span className="visually-hidden"> {c.Name}</span></Link>
-                <button type="button" className="btn btn-danger btn-sm" disabled={busyId === c._id} onClick={() => remove(c)}>
+                <ConfirmButton disabled={busyId === c._id} question={`Delete ${c.Name} and its ${c.EventCount} ${c.EventCount === 1 ? 'event' : 'events'}?`} onConfirm={() => remove(c)}>
                   Delete<span className="visually-hidden"> {c.Name}</span>
-                </button>
+                </ConfirmButton>
               </div>
             </li>
           ))}

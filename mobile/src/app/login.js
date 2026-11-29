@@ -41,8 +41,8 @@ export default function Login() {
           <Field label="Username" value={login} onChangeText={setLogin} autoComplete="username" textContentType="username" returnKeyType="next" />
           <Field label="Password" value={password} onChangeText={setPassword} secureTextEntry autoComplete="password" textContentType="password" returnKeyType="go" onSubmitEditing={submit} />
           <Message error={error} />
-          <Button title="Log in" onPress={submit} busy={busy} />
-          <Link href="/forgot-password" style={s.link}>Forgot password?</Link>
+          <Button title="Log In" onPress={submit} busy={busy} />
+          <Link href="/forgot-password" style={s.link}>Forgot Password?</Link>
           <Link href="/register" style={s.link}>New here? Create an account</Link>
         </ScrollView>
       </KeyboardAvoidingView>

@@ -16,13 +16,13 @@ export default function TopBar() {
         {user ? (
           <>
             <span className="topbar-name">{user.FirstName}</span>
-            {user.Role && user.Role !== 'student' && <span className="pill pill-host topbar-role">{user.Role === 'admin' ? 'Admin' : 'Club leader'}</span>}
+            {user.Role && user.Role !== 'student' && <span className="pill pill-host topbar-role">{user.Role === 'admin' ? 'Admin' : 'Club Leader'}</span>}
             <button type="button" className="btn btn-quiet btn-sm" onClick={() => { signOut(); navigate('/login'); }}>
-              Log out
+              Log Out
             </button>
           </>
         ) : (
-          <Link to="/login" className="btn btn-quiet btn-sm">Log in</Link>
+          <Link to="/login" className="btn btn-quiet btn-sm">Log In</Link>
         )}
       </div>
     </header>

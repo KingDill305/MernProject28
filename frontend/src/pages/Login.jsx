@@ -34,20 +34,20 @@ export default function Login() {
   }
 
   return (
-    <AuthLayout title="Log in" intro="See what your clubs are up to this week.">
+    <AuthLayout title="Log In" intro="See what your clubs are up to this week.">
       <form className="form" onSubmit={submit} noValidate>
         <Field label="Username" name="Login" autoComplete="username" required value={form.Login} onChange={update} />
         <Field label="Password" name="Password" type="password" autoComplete="current-password" required value={form.Password} onChange={update} />
         <FormMessage error={error} />
         <button className="btn btn-primary" disabled={busy || !form.Login || !form.Password}>
-          {busy ? 'Logging in…' : 'Log in'}
+          {busy ? 'Logging in…' : 'Log In'}
         </button>
       </form>
       <p className="auth-links">
         <Link to="/forgot-password">Forgot your password?</Link>
       </p>
       <p className="auth-switch">
-        New to Quad? <Link to="/register" state={{ from }}>Create an account</Link>
+        New to Quad? <Link to="/register" state={{ from }}>Create an Account</Link>
       </p>
     </AuthLayout>
   );
