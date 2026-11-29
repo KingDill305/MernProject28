@@ -135,6 +135,8 @@ but they can no longer start new ones (the server returns 403).
 3. As `leader1` (or after re-granting): Clubs tab → **Start a Club**, club → **New Event**.
 
 **6. SwaggerHub (~30 s)**
+Setup (once): on app.swaggerhub.com click **Create New → Import and Document API**, upload
+`docs/openapi.yaml`, and save it. In the demo:
 Show `POST /api/login` returning `token` and `Role`, then `GET /api/admin/users`
 with `Authorization: Bearer <token>` (401 without it, 403 with a student's token).
 

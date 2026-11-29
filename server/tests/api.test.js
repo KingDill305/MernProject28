@@ -156,6 +156,23 @@ describe('GET /api/me', () => {
   });
 });
 
+// ---------- Cards (original class example endpoints) ----------
+describe('card endpoints', () => {
+  test('POST /api/cards saves a card for a user', async () => {
+    const res = await api().post('/api/cards').send({ PlayerName: 'Ken Griffey Jr.', TeamName: 'Mariners', CardValue: 50, Publisher: 'Upper Deck', UserId: 'u1' });
+    expect(res.status).toBe(200);
+    expect(res.body.PlayerName).toBe('Ken Griffey Jr.');
+  });
+  test('GET /api/cards/:userId returns only that user’s cards', async () => {
+    await api().post('/api/cards').send({ PlayerName: 'A', UserId: 'u1' });
+    await api().post('/api/cards').send({ PlayerName: 'B', UserId: 'u2' });
+    const res = await api().get('/api/cards/u1');
+    expect(res.status).toBe(200);
+    expect(res.body.every((c) => c.UserId === 'u1')).toBe(true);
+    expect(res.body.some((c) => c.PlayerName === 'A')).toBe(true);
+  });
+});
+
 // ---------- Clubs ----------
 describe('POST /api/clubs', () => {
   test('a club leader can start a club and becomes its officer', async () => {
