@@ -36,6 +36,21 @@ cd ~/MernProject28/server && node scripts/make-admin.js <your-login>
 
 Everyone already logged in must log in once more (old sessions have no token).
 
+## Practice on your own computer
+
+Runs the whole site locally with a throwaway practice database: no database password needed,
+nothing touches the live site, and everything is wiped when you stop it.
+
+```bash
+cd server && npm run dev:local      # terminal 1: practice API with the UCF sample data
+cd frontend && npm run dev          # terminal 2: website at http://localhost:5173
+```
+
+Terminal 1 prints three ready-to-use logins (`admin`, `leader1`, `student1`) and their
+practice password. Verification and password-reset emails are printed in terminal 1
+instead of being sent, so you can copy the link from there.
+Remember the class rule: the real presentation must use the live site, not localhost.
+
 ## Sample UCF clubs and events
 
 Fill the site with 13 real UCF organizations (Knight Hacks, Hack@UCF, SHPE, SWE, Pre-Med AMSA,
