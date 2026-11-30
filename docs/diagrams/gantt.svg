@@ -1,81 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="910" viewBox="0 0 1600 910" font-family="'Segoe UI', Arial, sans-serif">
-<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-    <rect width="8" height="8" fill="#F1EEF8"/><line x1="0" y1="0" x2="0" y2="8" stroke="#BDB5D6" stroke-width="3"/></pattern></defs>
-<rect width="1600" height="910" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="990" viewBox="0 0 1600 990" font-family="'Segoe UI', Arial, sans-serif">
+<defs></defs>
+<rect width="1600" height="990" fill="#FFFFFF"/>
 <text x="50" y="54" font-size="32" fill="#1B1530" font-weight="700">Gantt Chart</text>
-<text x="50" y="84" font-size="17" fill="#5E5873">Quad project timeline, October to December 2026</text>
-<line x1="600" x2="600" y1="130" y2="820" stroke="#E6E2F3" stroke-width="1.5"/>
-<text x="604" y="122" font-size="14" fill="#5E5873">Oct 26</text>
-<line x1="758.3333333333333" x2="758.3333333333333" y1="130" y2="820" stroke="#E6E2F3" stroke-width="1.5"/>
-<text x="762.3333333333333" y="122" font-size="14" fill="#5E5873">Nov 2</text>
-<line x1="916.6666666666666" x2="916.6666666666666" y1="130" y2="820" stroke="#E6E2F3" stroke-width="1.5"/>
-<text x="920.6666666666666" y="122" font-size="14" fill="#5E5873">Nov 9</text>
-<line x1="1075" x2="1075" y1="130" y2="820" stroke="#E6E2F3" stroke-width="1.5"/>
-<text x="1079" y="122" font-size="14" fill="#5E5873">Nov 16</text>
-<line x1="1233.3333333333333" x2="1233.3333333333333" y1="130" y2="820" stroke="#E6E2F3" stroke-width="1.5"/>
-<text x="1237.3333333333333" y="122" font-size="14" fill="#5E5873">Nov 23</text>
-<line x1="1391.6666666666667" x2="1391.6666666666667" y1="130" y2="820" stroke="#E6E2F3" stroke-width="1.5"/>
-<text x="1395.6666666666667" y="122" font-size="14" fill="#5E5873">Nov 30</text>
-<line x1="1550" x2="1550" y1="130" y2="820" stroke="#E6E2F3" stroke-width="1.5"/>
-<text x="1554" y="122" font-size="14" fill="#5E5873">Dec 7</text>
+<text x="50" y="84" font-size="17" fill="#5E5873">Quad project timeline by section, October to December 2026</text>
 <rect x="40" y="150" width="1520" height="50" fill="#FAF9FE"/>
 <text x="56" y="173" font-size="16" fill="#1B1530" font-weight="600">Plan the app, pick the stack</text>
-<text x="56" y="192" font-size="13.5" fill="#1B1530">Team</text>
-<rect x="600" y="162" width="90.47619047619048" height="26" rx="6" fill="#1B1530"/>
-<text x="56" y="223" font-size="16" fill="#1B1530" font-weight="600">Repo setup, register and login API</text>
-<text x="56" y="242" font-size="13.5" fill="#5B2EFF">Kaushal</text>
-<rect x="667.8571428571429" y="212" width="135.71428571428567" height="26" rx="6" fill="#5B2EFF"/>
+<text x="56" y="192" font-size="13.5" fill="#1B1530">Planning</text>
+<text x="56" y="223" font-size="16" fill="#1B1530" font-weight="600">MongoDB setup and User model</text>
+<text x="56" y="242" font-size="13.5" fill="#B7791F">Database</text>
 <rect x="40" y="250" width="1520" height="50" fill="#FAF9FE"/>
-<text x="56" y="273" font-size="16" fill="#1B1530" font-weight="600">Web frontend (React + Vite)</text>
-<text x="56" y="292" font-size="13.5" fill="#00727D">Jonathan</text>
-<rect x="713.0952380952381" y="262" width="135.71428571428578" height="26" rx="6" fill="#00727D"/>
-<text x="56" y="323" font-size="16" fill="#1B1530" font-weight="600">Clubs, events, RSVP and comments API</text>
-<text x="56" y="342" font-size="13.5" fill="#5B2EFF">Kaushal</text>
-<rect x="758.3333333333333" y="312" width="90.4761904761906" height="26" rx="6" fill="#5B2EFF"/>
+<text x="56" y="273" font-size="16" fill="#1B1530" font-weight="600">Register and login API</text>
+<text x="56" y="292" font-size="13.5" fill="#5B2EFF">Backend</text>
+<text x="56" y="323" font-size="16" fill="#1B1530" font-weight="600">Club, event, RSVP and comment schemas</text>
+<text x="56" y="342" font-size="13.5" fill="#B7791F">Database</text>
 <rect x="40" y="350" width="1520" height="50" fill="#FAF9FE"/>
-<text x="56" y="373" font-size="16" fill="#1B1530" font-weight="600">Email verification and password reset</text>
-<text x="56" y="392" font-size="13.5" fill="#5B2EFF">Kaushal</text>
-<rect x="826.1904761904761" y="362" width="271.42857142857156" height="26" rx="6" fill="#5B2EFF"/>
-<text x="56" y="423" font-size="16" fill="#1B1530" font-weight="600">Deploy to DigitalOcean with a domain</text>
-<text x="56" y="442" font-size="13.5" fill="#5B2EFF">Kaushal</text>
-<rect x="894.047619047619" y="412" width="203.57142857142867" height="26" rx="6" fill="#5B2EFF"/>
+<text x="56" y="373" font-size="16" fill="#1B1530" font-weight="600">Clubs, events, RSVP and comments API</text>
+<text x="56" y="392" font-size="13.5" fill="#5B2EFF">Backend</text>
+<text x="56" y="423" font-size="16" fill="#1B1530" font-weight="600">Web app (React + Vite)</text>
+<text x="56" y="442" font-size="13.5" fill="#00727D">Frontend</text>
 <rect x="40" y="450" width="1520" height="50" fill="#FAF9FE"/>
-<text x="56" y="473" font-size="16" fill="#1B1530" font-weight="600">Mobile app (React Native / Expo)</text>
-<text x="56" y="492" font-size="13.5" fill="#C2255C">Arvin</text>
-<rect x="894.047619047619" y="462" width="271.42857142857133" height="26" rx="6" fill="#C2255C"/>
-<text x="56" y="523" font-size="16" fill="#1B1530" font-weight="600">Android APK build</text>
-<text x="56" y="542" font-size="13.5" fill="#C2255C">Arvin</text>
-<rect x="1097.6190476190477" y="512" width="67.85714285714266" height="26" rx="6" fill="#C2255C"/>
+<text x="56" y="473" font-size="16" fill="#1B1530" font-weight="600">Email verification and password reset</text>
+<text x="56" y="492" font-size="13.5" fill="#5B2EFF">Backend</text>
+<text x="56" y="523" font-size="16" fill="#1B1530" font-weight="600">Deploy to DigitalOcean with a domain</text>
+<text x="56" y="542" font-size="13.5" fill="#2F7D32">Deployment</text>
 <rect x="40" y="550" width="1520" height="50" fill="#FAF9FE"/>
-<text x="56" y="573" font-size="16" fill="#1B1530" font-weight="600">Admin page and club-leader roles</text>
-<text x="56" y="592" font-size="13.5" fill="#5B2EFF">Kaushal</text>
-<rect x="1301.1904761904761" y="562" width="67.85714285714289" height="26" rx="6" fill="#5B2EFF"/>
-<text x="56" y="623" font-size="16" fill="#1B1530" font-weight="600">Unit tests for every endpoint</text>
-<text x="56" y="642" font-size="13.5" fill="#5B2EFF">Kaushal</text>
-<rect x="1323.8095238095239" y="612" width="45.238095238095184" height="26" rx="6" fill="#5B2EFF"/>
+<text x="56" y="573" font-size="16" fill="#1B1530" font-weight="600">Mobile app (React Native / Expo)</text>
+<text x="56" y="592" font-size="13.5" fill="#C2255C">Mobile</text>
+<text x="56" y="623" font-size="16" fill="#1B1530" font-weight="600">Android APK build</text>
+<text x="56" y="642" font-size="13.5" fill="#C2255C">Mobile</text>
 <rect x="40" y="650" width="1520" height="50" fill="#FAF9FE"/>
-<text x="56" y="673" font-size="16" fill="#1B1530" font-weight="600">UCF sample data, polish, Lighthouse</text>
-<text x="56" y="692" font-size="13.5" fill="#5B2EFF">Kaushal</text>
-<rect x="1346.4285714285716" y="662" width="45.238095238095184" height="26" rx="6" fill="#5B2EFF"/>
-<text x="56" y="723" font-size="16" fill="#1B1530" font-weight="600">Slides and rehearsal</text>
-<text x="56" y="742" font-size="13.5" fill="#1B1530">Team</text>
-<rect x="1369.047619047619" y="712" width="135.71428571428555" height="26" rx="6" fill="url(#hatch)" stroke="#1B1530" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="56" y="786" font-size="16" fill="#1B1530" font-weight="600">Milestones</text>
-<path d="M679.1666666666666 768 L691.1666666666666 780 L679.1666666666666 792 L667.1666666666666 780 Z" fill="#B7791F"/>
-<text x="679.1666666666666" y="814" font-size="14" fill="#5E5873" text-anchor="middle">First commit</text>
-<path d="M1086.3095238095239 768 L1098.3095238095239 780 L1086.3095238095239 792 L1074.3095238095239 780 Z" fill="#B7791F"/>
-<text x="1086.3095238095239" y="814" font-size="14" fill="#5E5873" text-anchor="middle">Live on DigitalOcean</text>
-<path d="M1357.7380952380954 768 L1369.7380952380954 780 L1357.7380952380954 792 L1345.7380952380954 780 Z" fill="#B7791F"/>
-<text x="1357.7380952380954" y="814" font-size="14" fill="#5E5873" text-anchor="middle">Feature complete</text>
-<rect x="56" y="856" width="22" height="16" rx="4" fill="#5B2EFF"/>
-<text x="86" y="870" font-size="15" fill="#1B1530">Kaushal</text>
-<rect x="206" y="856" width="22" height="16" rx="4" fill="#00727D"/>
-<text x="236" y="870" font-size="15" fill="#1B1530">Jonathan</text>
-<rect x="356" y="856" width="22" height="16" rx="4" fill="#C2255C"/>
-<text x="386" y="870" font-size="15" fill="#1B1530">Arvin</text>
-<rect x="506" y="856" width="22" height="16" rx="4" fill="#1B1530"/>
-<text x="536" y="870" font-size="15" fill="#1B1530">Team</text>
-<rect x="656" y="856" width="22" height="16" rx="4" fill="url(#hatch)" stroke="#1B1530" stroke-dasharray="4 3"/>
-<text x="686" y="870" font-size="15" fill="#1B1530">Planned</text>
-<text x="1550" y="870" font-size="14" fill="#5E5873" text-anchor="end">Based on the team’s GitHub commit history.</text>
+<text x="56" y="673" font-size="16" fill="#1B1530" font-weight="600">Roles and admin API</text>
+<text x="56" y="692" font-size="13.5" fill="#5B2EFF">Backend</text>
+<text x="56" y="723" font-size="16" fill="#1B1530" font-weight="600">Admin page on web and mobile</text>
+<text x="56" y="742" font-size="13.5" fill="#00727D">Frontend</text>
+<rect x="40" y="750" width="1520" height="50" fill="#FAF9FE"/>
+<text x="56" y="773" font-size="16" fill="#1B1530" font-weight="600">Unit tests for every endpoint</text>
+<text x="56" y="792" font-size="13.5" fill="#6B6484">Testing</text>
+<text x="56" y="823" font-size="16" fill="#1B1530" font-weight="600">UCF sample clubs and events</text>
+<text x="56" y="842" font-size="13.5" fill="#B7791F">Database</text>
+<rect x="40" y="850" width="1520" height="50" fill="#FAF9FE"/>
+<text x="56" y="873" font-size="16" fill="#1B1530" font-weight="600">Slides and rehearsal</text>
+<text x="56" y="892" font-size="13.5" fill="#1C7ED6">Presentation</text>
+<line x1="600" x2="600" y1="130" y2="900" stroke="#E6E2F3" stroke-width="1.5"/>
+<text x="604" y="122" font-size="14" fill="#5E5873">Oct 26</text>
+<line x1="758.3333333333333" x2="758.3333333333333" y1="130" y2="900" stroke="#E6E2F3" stroke-width="1.5"/>
+<text x="762.3333333333333" y="122" font-size="14" fill="#5E5873">Nov 2</text>
+<line x1="916.6666666666666" x2="916.6666666666666" y1="130" y2="900" stroke="#E6E2F3" stroke-width="1.5"/>
+<text x="920.6666666666666" y="122" font-size="14" fill="#5E5873">Nov 9</text>
+<line x1="1075" x2="1075" y1="130" y2="900" stroke="#E6E2F3" stroke-width="1.5"/>
+<text x="1079" y="122" font-size="14" fill="#5E5873">Nov 16</text>
+<line x1="1233.3333333333333" x2="1233.3333333333333" y1="130" y2="900" stroke="#E6E2F3" stroke-width="1.5"/>
+<text x="1237.3333333333333" y="122" font-size="14" fill="#5E5873">Nov 23</text>
+<line x1="1391.6666666666667" x2="1391.6666666666667" y1="130" y2="900" stroke="#E6E2F3" stroke-width="1.5"/>
+<text x="1395.6666666666667" y="122" font-size="14" fill="#5E5873">Nov 30</text>
+<line x1="1550" x2="1550" y1="130" y2="900" stroke="#E6E2F3" stroke-width="1.5"/>
+<text x="1554" y="122" font-size="14" fill="#5E5873">Dec 7</text>
+<rect x="600" y="162" width="90.47619047619048" height="26" rx="6" fill="#1B1530"/>
+<rect x="667.8571428571429" y="212" width="45.238095238095184" height="26" rx="6" fill="#B7791F"/>
+<rect x="667.8571428571429" y="262" width="135.71428571428567" height="26" rx="6" fill="#5B2EFF"/>
+<rect x="758.3333333333333" y="312" width="90.4761904761906" height="26" rx="6" fill="#B7791F"/>
+<rect x="758.3333333333333" y="362" width="90.4761904761906" height="26" rx="6" fill="#5B2EFF"/>
+<rect x="713.0952380952381" y="412" width="135.71428571428578" height="26" rx="6" fill="#00727D"/>
+<rect x="826.1904761904761" y="462" width="271.42857142857156" height="26" rx="6" fill="#5B2EFF"/>
+<rect x="894.047619047619" y="512" width="203.57142857142867" height="26" rx="6" fill="#2F7D32"/>
+<rect x="894.047619047619" y="562" width="271.42857142857133" height="26" rx="6" fill="#C2255C"/>
+<rect x="1097.6190476190477" y="612" width="67.85714285714266" height="26" rx="6" fill="#C2255C"/>
+<rect x="1301.1904761904761" y="662" width="67.85714285714289" height="26" rx="6" fill="#5B2EFF"/>
+<rect x="1301.1904761904761" y="712" width="67.85714285714289" height="26" rx="6" fill="#00727D"/>
+<rect x="1323.8095238095239" y="762" width="45.238095238095184" height="26" rx="6" fill="#6B6484"/>
+<rect x="1346.4285714285716" y="812" width="45.238095238095184" height="26" rx="6" fill="#B7791F"/>
+<rect x="1369.047619047619" y="862" width="135.71428571428555" height="26" rx="6" fill="#1C7ED6"/>
+<rect x="56" y="936" width="22" height="16" rx="4" fill="#1B1530"/>
+<text x="86" y="950" font-size="15" fill="#1B1530">Planning</text>
+<rect x="206" y="936" width="22" height="16" rx="4" fill="#B7791F"/>
+<text x="236" y="950" font-size="15" fill="#1B1530">Database</text>
+<rect x="356" y="936" width="22" height="16" rx="4" fill="#5B2EFF"/>
+<text x="386" y="950" font-size="15" fill="#1B1530">Backend</text>
+<rect x="506" y="936" width="22" height="16" rx="4" fill="#00727D"/>
+<text x="536" y="950" font-size="15" fill="#1B1530">Frontend</text>
+<rect x="656" y="936" width="22" height="16" rx="4" fill="#C2255C"/>
+<text x="686" y="950" font-size="15" fill="#1B1530">Mobile</text>
+<rect x="806" y="936" width="22" height="16" rx="4" fill="#2F7D32"/>
+<text x="836" y="950" font-size="15" fill="#1B1530">Deployment</text>
+<rect x="956" y="936" width="22" height="16" rx="4" fill="#6B6484"/>
+<text x="986" y="950" font-size="15" fill="#1B1530">Testing</text>
+<rect x="1106" y="936" width="22" height="16" rx="4" fill="#1C7ED6"/>
+<text x="1136" y="950" font-size="15" fill="#1B1530">Presentation</text>
 </svg>

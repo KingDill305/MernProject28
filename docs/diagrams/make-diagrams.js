@@ -340,26 +340,31 @@ function sequence() {
 }
 
 // ====================================================================================
-// 5. Gantt chart (dates from the team's GitHub history; the last bar is planned)
+// 5. Gantt chart (dates from the team's GitHub history), colored by section of the app
 // ====================================================================================
-const PEOPLE = { Kaushal: C.accent, Jonathan: C.teal, Arvin: C.pink, Team: C.ink };
+const SECTIONS = {
+  Planning: C.ink, Database: C.gold, Backend: C.accent, Frontend: C.teal,
+  Mobile: C.pink, Deployment: '#2F7D32', Testing: '#6B6484', Presentation: '#1C7ED6',
+};
 const GANTT = {
   start: '2026-10-26', end: '2026-12-06',
   tasks: [
-    ['Plan the app, pick the stack', 'Team', '2026-10-26', '2026-10-29'],
-    ['Repo setup, register and login API', 'Kaushal', '2026-10-29', '2026-11-03'],
-    ['Web frontend (React + Vite)', 'Jonathan', '2026-10-31', '2026-11-05'],
-    ['Clubs, events, RSVP and comments API', 'Kaushal', '2026-11-02', '2026-11-05'],
-    ['Email verification and password reset', 'Kaushal', '2026-11-05', '2026-11-16'],
-    ['Deploy to DigitalOcean with a domain', 'Kaushal', '2026-11-08', '2026-11-16'],
-    ['Mobile app (React Native / Expo)', 'Arvin', '2026-11-08', '2026-11-19'],
-    ['Android APK build', 'Arvin', '2026-11-17', '2026-11-19'],
-    ['Admin page and club-leader roles', 'Kaushal', '2026-11-26', '2026-11-28'],
-    ['Unit tests for every endpoint', 'Kaushal', '2026-11-27', '2026-11-28'],
-    ['UCF sample data, polish, Lighthouse', 'Kaushal', '2026-11-28', '2026-11-29'],
-    ['Slides and rehearsal', 'Team', '2026-11-29', '2026-12-04', 'planned'],
+    ['Plan the app, pick the stack', 'Planning', '2026-10-26', '2026-10-29'],
+    ['MongoDB setup and User model', 'Database', '2026-10-29', '2026-10-30'],
+    ['Register and login API', 'Backend', '2026-10-29', '2026-11-03'],
+    ['Club, event, RSVP and comment schemas', 'Database', '2026-11-02', '2026-11-05'],
+    ['Clubs, events, RSVP and comments API', 'Backend', '2026-11-02', '2026-11-05'],
+    ['Web app (React + Vite)', 'Frontend', '2026-10-31', '2026-11-05'],
+    ['Email verification and password reset', 'Backend', '2026-11-05', '2026-11-16'],
+    ['Deploy to DigitalOcean with a domain', 'Deployment', '2026-11-08', '2026-11-16'],
+    ['Mobile app (React Native / Expo)', 'Mobile', '2026-11-08', '2026-11-19'],
+    ['Android APK build', 'Mobile', '2026-11-17', '2026-11-19'],
+    ['Roles and admin API', 'Backend', '2026-11-26', '2026-11-28'],
+    ['Admin page on web and mobile', 'Frontend', '2026-11-26', '2026-11-28'],
+    ['Unit tests for every endpoint', 'Testing', '2026-11-27', '2026-11-28'],
+    ['UCF sample clubs and events', 'Database', '2026-11-28', '2026-11-29'],
+    ['Slides and rehearsal', 'Presentation', '2026-11-29', '2026-12-04'],
   ],
-  milestones: [['First commit', '2026-10-29'], ['Live on DigitalOcean', '2026-11-16'], ['Feature complete', '2026-11-28']],
 };
 function gantt() {
   const d = (s) => new Date(`${s}T00:00:00Z`).getTime();
@@ -367,10 +372,15 @@ function gantt() {
   const x0 = 600, x1 = 1550, s = d(GANTT.start), e = d(GANTT.end) + DAY;
   const X = (ms) => x0 + ((ms - s) / (e - s)) * (x1 - x0);
   const top = 150, RH = 50;
-  const rows = GANTT.tasks.length;
-  const bottom = top + rows * RH + 70;
+  const bottom = top + GANTT.tasks.length * RH;
 
   const parts = [];
+  GANTT.tasks.forEach(([name, section, a, b], i) => {
+    const y = top + i * RH;
+    if (i % 2 === 0) parts.push(`<rect x="40" y="${y}" width="1520" height="${RH}" fill="#FAF9FE"/>`);
+    parts.push(t(56, y + 23, name, { 'font-size': 16, 'font-weight': 600 }));
+    parts.push(t(56, y + 42, section, { 'font-size': 13.5, fill: SECTIONS[section] }));
+  });
   for (let ms = s; ms <= e; ms += DAY) {
     const day = new Date(ms);
     if (day.getUTCDay() === 1) {
@@ -378,34 +388,18 @@ function gantt() {
       parts.push(t(X(ms) + 4, top - 28, day.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }), { 'font-size': 14, fill: C.sub }));
     }
   }
-  GANTT.tasks.forEach(([name, who, a, b, planned], i) => {
+  GANTT.tasks.forEach(([, section, a, b], i) => {
     const y = top + i * RH;
-    if (i % 2 === 0) parts.push(`<rect x="40" y="${y}" width="1520" height="${RH}" fill="#FAF9FE"/>`);
-    parts.push(t(56, y + 23, name, { 'font-size': 16, 'font-weight': 600 }));
-    parts.push(t(56, y + 42, who, { 'font-size': 13.5, fill: PEOPLE[who] }));
     const bx = X(d(a)), bw = Math.max(X(d(b) + DAY) - bx, 10);
-    parts.push(planned
-      ? `<rect x="${bx}" y="${y + 12}" width="${bw}" height="26" rx="6" fill="url(#hatch)" stroke="${PEOPLE[who]}" stroke-width="2" stroke-dasharray="6 4"/>`
-      : `<rect x="${bx}" y="${y + 12}" width="${bw}" height="26" rx="6" fill="${PEOPLE[who]}"/>`);
-  });
-  const my = top + rows * RH + 30;
-  parts.push(t(56, my + 6, 'Milestones', { 'font-size': 16, 'font-weight': 600 }));
-  GANTT.milestones.forEach(([label, day], i) => {
-    const cx = X(d(day) + DAY / 2);
-    parts.push(`<path d="M${cx} ${my - 12} L${cx + 12} ${my} L${cx} ${my + 12} L${cx - 12} ${my} Z" fill="${C.gold}"/>`);
-    parts.push(t(cx, my + 34 + (i % 2) * 0, label, { 'font-size': 14, fill: C.sub, 'text-anchor': 'middle' }));
+    parts.push(`<rect x="${bx}" y="${y + 12}" width="${bw}" height="26" rx="6" fill="${SECTIONS[section]}"/>`);
   });
   const ly = bottom + 50;
   let lx = 56;
-  for (const [who, color] of Object.entries(PEOPLE)) {
-    parts.push(`<rect x="${lx}" y="${ly - 14}" width="22" height="16" rx="4" fill="${color}"/>`, t(lx + 30, ly, who, { 'font-size': 15 }));
+  for (const [section, color] of Object.entries(SECTIONS)) {
+    parts.push(`<rect x="${lx}" y="${ly - 14}" width="22" height="16" rx="4" fill="${color}"/>`, t(lx + 30, ly, section, { 'font-size': 15 }));
     lx += 150;
   }
-  parts.push(`<rect x="${lx}" y="${ly - 14}" width="22" height="16" rx="4" fill="url(#hatch)" stroke="${C.ink}" stroke-dasharray="4 3"/>`, t(lx + 30, ly, 'Planned', { 'font-size': 15 }));
-  parts.push(t(1550, ly, 'Based on the team’s GitHub commit history.', { 'font-size': 14, fill: C.sub, 'text-anchor': 'end' }));
-  const defs = `<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-    <rect width="8" height="8" fill="#F1EEF8"/><line x1="0" y1="0" x2="0" y2="8" stroke="#BDB5D6" stroke-width="3"/></pattern>`;
-  return doc(1600, ly + 40, 'Gantt Chart', 'Quad project timeline, October to December 2026', parts.join('\n'), defs);
+  return doc(1600, ly + 40, 'Gantt Chart', 'Quad project timeline by section, October to December 2026', parts.join('\n'));
 }
 
 // ====================================================================================
